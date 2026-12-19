@@ -13,7 +13,7 @@ Dibuat dalam **satu file HTML mandiri** (*single-file web app*) sehingga mudah d
   - `e` = *e pepet* (**ᨛ**), contoh: `tellu` → `ᨈᨛᨒᨘ`
   - `é` = *e taling* (**ᨙ**), contoh: `balé` → `ᨅᨒᨙ`, `élo` → `ᨕᨙᨒᨚ`
   - Normalisasi Unicode (`NFC`) aktif agar input huruf kapital `É` atau *combining accent* tetap terbaca akurat.
-- **Peniadaan Konsonan Mati Tanpa Vokal**: Huruf Latin tunggal yang tidak memiliki pasangan vokal atau tidak cocok dengan aturan JSON (seperti `n` di tengah *lontara* atau `t` di akhir *kancut*) otomatis dihilangkan agar tidak mencampur huruf Latin di hasil Lontara.
+- **Peniadaan Konsonan Mati Tanpa Vokal**: Huruf Latin tunggal yang tidak memiliki pasangan vokal atau tidak cocok dengan aturan JSON (seperti `n` di tengah *lontara* atau `t` di akhir *kancut*) otomatis dihilangkan agar tidak mencampur huruf Latin di hasil Lontara.rdw
 - **Tombol `Sisipkan é`**: Memudahkan pengetikan huruf `é` langsung di posisi kursor tanpa harus mencari di keyboard.
 - **Tombol `Salin` di Dalam Kotak Hasil**: Dilengkapi umpan balik visual status *"Tersalin!"* dan padding aman agar teks Lontara tidak bertabrakan dengan tombol.
 - **Responsif (HP & Desktop)**: Tampilan 1 kolom vertikal di perangkat mobile dan 3 kolom di layar desktop.
@@ -25,12 +25,12 @@ Dibuat dalam **satu file HTML mandiri** (*single-file web app*) sehingga mudah d
 
 1. **Clone repositori ini**:
    ```bash
-   git clone https://github.com/rdwnnr/transliterasi-lontara.git
+   git clone https://github.com/rdwnnr/latin-lontara.git
    ```
 2. **Buka file `index.html`** langsung di browser favorit Anda (Chrome, Firefox, Edge, Safari).
 3. Ketik teks Latin pada kotak **Teks Latin**, gunakan tombol **Sisipkan é** bila perlu, lalu salin hasil dari kotak **Hasil Transliterasi Lontara** dengan tombol **Salin**.
 
-> **Tips GitHub Pages:** Anda dapat mengaktifkan GitHub Pages di menu **Settings → Pages** pada repositori ini dengan memilih branch `main` dan folder `/ (root)` agar aplikasi bisa diakses secara online melalui `https://rdwnnr.github.io/transliterasi-lontara/`.
+> **Tips GitHub Pages:** Anda dapat mengaktifkan GitHub Pages di menu **Settings → Pages** pada repositori ini dengan memilih branch `main` dan folder `/ (root)` agar aplikasi bisa diakses secara online melalui `https://rdwnnr.github.io/latin-lontara/`.
 
 ---
 
