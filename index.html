@@ -36,14 +36,8 @@
             background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.4) 35%, rgba(56, 189, 248, 0.2) 60%, rgba(255, 255, 255, 0.8) 100%);
             box-shadow: inset -2px -2px 6px rgba(0, 0, 0, 0.1), inset 2px 2px 8px rgba(255, 255, 255, 0.9), 0 8px 20px rgba(0, 80, 160, 0.25);
             backdrop-filter: blur(2px);
-            pointer-events: auto;
-            cursor: pointer;
-            transition: transform 0.18s ease, opacity 0.18s ease;
+            pointer-events: none;
             animation: floatUp 14s infinite ease-in-out;
-        }
-        .bubble.pop {
-            transform: scale(1.45) !important;
-            opacity: 0 !important;
         }
 
         @keyframes floatUp {
@@ -91,89 +85,141 @@
 
         /* Windows Vista/7 Title Bar Sheen */
         .aero-title-bar {
-            background: linear-gradient(to bottom, 
-                rgba(255, 255, 255, 0.7) 0%, 
-                rgba(230, 245, 255, 0.5) 45%, 
-                rgba(180, 220, 255, 0.4) 50%, 
-                rgba(210, 240, 255, 0.6) 100%);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+            background: linear-gradient(to bottom,
+                rgba(255, 255, 255, 0.7) 0%,
+                rgba(255, 255, 255, 0.35) 50%,
+                rgba(255, 255, 255, 0.2) 51%,
+                rgba(255, 255, 255, 0.45) 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.65);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
         }
 
-        /* Inner Glass Field Boxes */
+        /* Frosted Glass Textbox Container */
         .aero-input-box {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(240, 249, 255, 0.8) 100%);
-            border: 1px solid rgba(186, 230, 253, 0.9);
-            box-shadow: 
-                inset 0 2px 4px rgba(0, 40, 80, 0.12),
-                0 2px 8px rgba(255, 255, 255, 0.8);
-            transition: all 0.25s ease;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 249, 255, 0.82) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.35);
+            box-shadow:
+                inset 0 2px 6px rgba(2, 132, 199, 0.12),
+                0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
-        .aero-input-box:focus-within, .aero-input-box:hover {
+        .aero-input-box:focus-within {
             border-color: #0284c7;
-            box-shadow: 
-                inset 0 2px 4px rgba(0, 40, 80, 0.08),
-                0 0 12px rgba(14, 165, 233, 0.5),
-                0 2px 8px rgba(255, 255, 255, 0.9);
+            box-shadow:
+                inset 0 2px 6px rgba(2, 132, 199, 0.16),
+                0 0 0 3px rgba(56, 189, 248, 0.35);
         }
 
-        /* Skeuomorphic Gel Transliterasi Button */
+        /* Primary Skeuomorphic Aqua Gel Button */
         .gel-button {
-            background: linear-gradient(180deg, 
-                #38bdf8 0%, 
-                #0284c7 48%, 
-                #0369a1 52%, 
-                #0ea5e9 100%);
-            border: 1px solid #0284c7;
-            box-shadow: 
-                0 4px 14px rgba(2, 132, 199, 0.4),
-                inset 0 1px 1px rgba(255, 255, 255, 0.8),
-                inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(180deg, #38bdf8 0%, #0284c7 48%, #0369a1 52%, #0ea5e9 100%);
+            border: 1px solid #0369a1;
+            box-shadow:
+                0 6px 18px rgba(2, 132, 199, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.85);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+        }
+        .gel-button::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 5%;
+            width: 90%;
+            height: 44%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.15) 100%);
+            border-radius: 999px 999px 40% 40%;
+            pointer-events: none;
+        }
+        .gel-button:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+            box-shadow:
+                0 8px 22px rgba(2, 132, 199, 0.48),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
+        }
+        .gel-button:active {
+            transform: translateY(1px);
+        }
+
+        /* Secondary Frosted Pill Button */
+        .aero-pill {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.62) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.32);
+            box-shadow: 0 2px 5px rgba(2, 132, 199, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.2s ease;
+        }
+        .aero-pill:hover {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.88) 100%);
+            border-color: rgba(2, 132, 199, 0.55);
+            transform: translateY(-1px);
+        }
+        .aero-pill:active {
+            transform: translateY(0);
+        }
+
+        /* Makassar Mode Toggle Pill (OFF: frosted glass, ON: glossy emerald/teal gel) */
+        .mode-toggle-btn {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.65) 100%);
+            border: 1px solid rgba(14, 165, 233, 0.4);
+            color: #0c4a6e;
+            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
             position: relative;
             overflow: hidden;
             transition: all 0.2s ease;
         }
-        .gel-button::after {
+        .mode-toggle-btn:hover {
+            border-color: #0284c7;
+            transform: translateY(-1px);
+        }
+        .mode-toggle-btn .mode-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #94a3b8;
+            box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+            transition: all 0.2s ease;
+        }
+        .mode-toggle-btn .mode-badge {
+            background: rgba(148, 163, 184, 0.22);
+            color: #334155;
+            transition: all 0.2s ease;
+        }
+        .mode-toggle-btn.active {
+            background: linear-gradient(180deg, #2dd4bf 0%, #0d9488 48%, #0f766e 52%, #10b981 100%);
+            border-color: #0f766e;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(13, 148, 136, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+        }
+        .mode-toggle-btn.active::after {
             content: '';
             position: absolute;
             top: 1px;
             left: 5%;
             width: 90%;
-            height: 42%;
-            background: linear-gradient(180deg, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0.15) 100%);
+            height: 44%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.12) 100%);
             border-radius: 999px 999px 40% 40%;
             pointer-events: none;
         }
-        .gel-button:hover {
-            transform: translateY(-2px);
-            box-shadow: 
-                0 6px 20px rgba(2, 132, 199, 0.55),
-                inset 0 1px 2px rgba(255, 255, 255, 0.9),
-                inset 0 -2px 4px rgba(0, 0, 0, 0.2);
-            filter: brightness(1.06);
+        .mode-toggle-btn.active .mode-dot {
+            background: #a7f3d0;
+            box-shadow: 0 0 8px #6ee7b7, 0 0 3px #ffffff;
         }
-        .gel-button:active {
-            transform: translateY(1px);
-            box-shadow: 
-                0 2px 8px rgba(2, 132, 199, 0.4),
-                inset 0 2px 4px rgba(0, 0, 0, 0.3);
-            filter: brightness(0.96);
+        .mode-toggle-btn.active .mode-badge {
+            background: rgba(255, 255, 255, 0.25);
+            color: #ffffff;
         }
 
-        /* Compact Aero Pill Button (Insert é / Examples / Clear) */
-        .aero-pill {
-            background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(224,242,254,0.85) 100%);
-            border: 1px solid rgba(56, 189, 248, 0.55);
-            box-shadow: 0 2px 6px rgba(2, 132, 199, 0.14), inset 0 1px 0 rgba(255,255,255,0.95);
-            transition: all 0.15s ease;
-        }
-        .aero-pill:hover {
-            background: linear-gradient(180deg, #ffffff 0%, #bae6fd 100%);
-            border-color: #0284c7;
-            transform: translateY(-1px);
-        }
-        .aero-pill:active {
-            transform: translateY(0);
+        /* Toast notification */
+        .aero-toast {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.9) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 28px rgba(0, 45, 95, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+            transition: opacity 0.25s ease, transform 0.25s ease;
         }
 
         /* Small Copy Gel Button */
@@ -183,6 +229,7 @@
             box-shadow: 
                 0 3px 10px rgba(16, 185, 129, 0.35),
                 inset 0 1px 1px rgba(255, 255, 255, 0.8);
+            overflow: hidden;
             transition: all 0.2s ease;
         }
         .copy-gel-button::after {
@@ -202,9 +249,6 @@
         }
         .copy-gel-button:active {
             transform: translateY(1px);
-        }
-        .copy-gel-button:active {
-            transform: translateY(1deg);
         }
 
         /* Success copied state styling */
@@ -255,15 +299,26 @@
                     
                     <!-- 1. LEFT COLUMN / TOP: Input Textbox (Teks Latin) -->
                     <div class="flex flex-col">
-                        <div class="flex items-center justify-between gap-2 mb-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
                             <label for="latin-input" class="block text-sm font-bold text-slate-700 drop-shadow-sm">
                                 Teks Latin
                             </label>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <button
+                                    id="makassar-mode-btn"
+                                    type="button"
+                                    aria-pressed="false"
+                                    class="mode-toggle-btn min-h-[36px] text-xs font-bold px-3 py-1 rounded-full inline-flex items-center gap-1.5 cursor-pointer"
+                                    title="Aktifkan agar mengetik e otomatis menjadi é (e-taling)"
+                                >
+                                    <span class="mode-dot" aria-hidden="true"></span>
+                                    <span>Mode Makassar</span>
+                                    <span id="makassar-mode-badge" class="mode-badge text-[10px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">OFF</span>
+                                </button>
                                 <button
                                     id="insert-e-acute-btn"
                                     type="button"
-                                    class="aero-pill text-sky-800 text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer"
+                                    class="aero-pill min-h-[36px] text-sky-800 text-xs font-bold px-2.5 py-1 rounded-full cursor-pointer"
                                     title="Sisipkan huruf é (e taling)"
                                 >
                                     Sisipkan é
@@ -271,12 +326,16 @@
                                 <button
                                     id="clear-btn"
                                     type="button"
-                                    class="aero-pill text-slate-600 hover:text-red-600 text-xs font-semibold px-2.5 py-1 rounded-full cursor-pointer"
+                                    class="aero-pill min-h-[36px] text-slate-600 hover:text-red-600 text-xs font-semibold px-2.5 py-1 rounded-full cursor-pointer"
                                     title="Bersihkan teks"
                                 >
                                     Hapus
                                 </button>
                             </div>
+                        </div>
+                        <div id="makassar-status" class="hidden mb-2 text-[11px] sm:text-xs font-semibold text-emerald-900 bg-emerald-100/90 border border-emerald-300/90 rounded-full px-3 py-1 items-center gap-1.5 self-start shadow-sm">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" aria-hidden="true"></span>
+                            <span>Ketik e → otomatis é (<span class="font-lontara text-sm leading-none">ᨙ</span>) • Pantulan vokal tanpa e-pepet (<span class="font-lontara text-sm leading-none">ᨛ</span>)</span>
                         </div>
                         <div class="aero-input-box rounded-xl sm:rounded-2xl flex-1 flex flex-col p-3">
                             <textarea 
@@ -286,18 +345,35 @@
                                 spellcheck="false"
                             ></textarea>
                         </div>
+
+                        <!-- Compact Rule Hint & Example Chips -->
+                        <div class="mt-2.5 flex flex-col gap-2">
+                            <span class="self-start text-[11px] sm:text-xs font-semibold text-sky-900 bg-white/65 border border-white/80 px-2.5 py-1 rounded-full shadow-sm">
+                                e = pepet (<span class="font-lontara text-sm">ᨛ</span>) &bull; é = taling (<span class="font-lontara text-sm">ᨙ</span>)
+                            </span>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mr-0.5">Contoh:</span>
+                                <div id="example-buttons" class="flex flex-wrap items-center gap-1.5">
+                                    <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="tellu">tellu</button>
+                                    <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="balé">balé</button>
+                                    <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="malampé">malampé</button>
+                                    <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="élo">élo</button>
+                                    <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="lontara">lontara</button>
+                                    <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="kancut">kancut</button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- 2. MIDDLE COLUMN / CENTER: Glossy Aqua Gel Button -->
-                    <div class="flex items-center justify-center py-2 lg:py-0">
-                        <button 
-                            id="transliterate-btn" 
-                            type="button" 
-                            class="gel-button text-white font-extrabold text-base sm:text-lg px-7 sm:px-9 py-3 sm:py-4 rounded-full min-h-[48px] flex items-center justify-center space-x-2.5 w-full lg:w-auto shadow-lg cursor-pointer"
+                    <!-- 2. CENTER COLUMN: Main Transliteration Gel Button -->
+                    <div class="flex items-center justify-center py-1 lg:py-0">
+                        <button
+                            id="transliterate-btn"
+                            type="button"
+                            class="gel-button text-white font-extrabold text-sm sm:text-base px-6 py-3 lg:px-5 lg:py-4 rounded-full lg:rounded-2xl min-h-[48px] flex lg:flex-col items-center justify-center gap-2 cursor-pointer"
+                            title="Konversi teks Latin ke Aksara Lontara"
                         >
                             <span>Transliterasi</span>
-                            
-                            <!-- Arrow Icon: Downwards on Mobile (<1024px), Rightwards on Desktop (>=1024px) -->
                             <svg class="w-5 h-5 sm:w-6 sm:h-6 stroke-current stroke-[2.5] fill-none lg:hidden" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                             </svg>
@@ -332,49 +408,29 @@
                                 <span id="copy-btn-text">Salin</span>
                             </button>
 
-                            <!-- Output Readonly Textarea with top padding `pt-12` ensuring Lontara script never overlaps "Salin" button -->
+                            <!-- Output Readonly Textarea with top padding `pt-14` so Lontara script sits cleanly below the "Salin" button -->
                             <textarea 
                                 id="lontara-output" 
                                 readonly 
-                                class="w-full flex-1 bg-transparent border-0 resize-none focus:outline-none focus:ring-0 text-sky-950 font-lontara text-[1.75rem] lg:text-[2rem] pt-12 px-3.5 pb-3.5 sm:pt-13 sm:px-4 sm:pb-4 min-h-[160px] lg:min-h-[240px] placeholder-slate-400/80"
+                                class="w-full flex-1 bg-transparent border-0 resize-none focus:outline-none focus:ring-0 text-sky-950 font-lontara text-[1.75rem] lg:text-[2rem] pt-14 pr-4 pl-3.5 pb-3.5 sm:pt-14 sm:pl-4 sm:pb-4 min-h-[160px] lg:min-h-[240px] placeholder-slate-400/80"
                                 placeholder="ᨖᨔᨗᨒᨛ ᨒᨚᨈᨑ..."
                             ></textarea>
                         </div>
                     </div>
 
                 </div>
-
-                <!-- Compact Diacritic Guide & Quick Examples Strip -->
-                <div class="mt-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white/45 border border-white/75 rounded-2xl px-4 py-2.5 shadow-sm">
-                    <div class="text-xs sm:text-[13px] font-semibold text-slate-700 flex flex-wrap items-center gap-x-2 gap-y-1">
-                        <span class="inline-flex items-center gap-1 bg-sky-100/90 text-sky-900 px-2 py-0.5 rounded-full border border-sky-200">
-                            <code>e</code> = pepet (<span class="font-lontara text-base leading-none">ᨛ</span>)
-                        </span>
-                        <span class="text-slate-400">vs</span>
-                        <span class="inline-flex items-center gap-1 bg-emerald-100/90 text-emerald-900 px-2 py-0.5 rounded-full border border-emerald-200">
-                            <code>é</code> = taling (<span class="font-lontara text-base leading-none">ᨙ</span>)
-                        </span>
-                        <span class="text-slate-500 font-normal">(hanya <code>é</code>)</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wide mr-0.5">Contoh:</span>
-                        <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="tellu">tellu</button>
-                        <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="balé">balé</button>
-                        <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="malampé">malampé</button>
-                        <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="élo">élo</button>
-                        <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="lontara">lontara</button>
-                        <button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="kancut">kancut</button>
-                    </div>
-                </div>
             </div>
 
             <!-- Footer bar info -->
             <div class="px-6 py-3 bg-white/30 border-t border-white/50 text-center text-xs text-sky-900/80 font-medium flex flex-wrap justify-between items-center gap-2">
-                <span>Aksara Lontara Bugis / Makassar</span>
+                <span>é = e-taling (<span class="font-lontara text-sm leading-none">ᨙ</span>) • e = e-pepet (<span class="font-lontara text-sm leading-none">ᨛ</span>) • Mode Makassar: e → é &amp; pantulan tanpa e-pepet</span>
                 <span>Optimized for HP &amp; Desktop</span>
             </div>
         </div>
     </main>
+
+    <!-- Toast Notification -->
+    <div id="aero-toast" role="status" aria-live="polite" class="aero-toast fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold text-sky-950 pointer-events-none opacity-0 translate-y-3 whitespace-nowrap max-w-[92vw] text-center truncate"></div>
 
     <!-- Rolling Hills SVG Background at Bottom of Viewport (Authentic Frutiger Aero Element) -->
     <footer class="w-full fixed bottom-0 left-0 pointer-events-none z-0 opacity-70">
@@ -396,809 +452,1011 @@
 
     <!-- TRANSLITERATION ENGINE AND UI INTERACTION JAVASCRIPT -->
     <script>
-        // --- 1. FULL TRANSLITERATION RULESET (STANDARD DIACRITIC: ONLY 'é' vs 'e') ---
-        // 'é' = e taling (ᨙ), 'e' = e pepet (ᨛ). No 'ee', no 'ê', and no 'q' as pepet vowel.
+        // --- 1. FULL TRANSLITERATION RULESET (é = taling ᨙ, e = pepet ᨛ) ---
         const RULES = [
-            { from: "iyya", to: "ᨐᨗ" },
-            { from: ".", to: "᨟" },
-            { from: ",", to: "᨞" },
-            { from: "sha", to: "ᨔ" },
-            { from: "l", to: "ᨒᨛ", right: "m", description: "L jumpa M" },
-            { from: "g", to: "", left: "n", right: "m", description: "G jumpa M" },
-            { from: "g", to: "ᨁᨛ", right: "m", description: "G jumpa M" },
-            { from: "shi", to: "ᨔᨗ" },
-            { from: "shy", to: "ᨔᨗ" },
-            { from: "shw", to: "ᨔᨘ" },
-            { from: "shu", to: "ᨔᨘ" },
-            { from: "shé", to: "ᨔᨙ" },
-            { from: "sho", to: "ᨔᨚ" },
-            { from: "she", to: "ᨔᨛ" },
-            { from: "ng", to: "ᨂᨛ", right: "l", description: "Huruf NG bila bertemu huruf L" },
-            { from: "ng", to: "ᨂᨛ", right: "s", description: "Huruf NG bila bertemu huruf S" },
-            { from: "b", to: "ᨅᨛ", right: "s", description: "Huruf B bila bertemu huruf S" },
-            { from: "k", to: "ᨀᨛ", right: "m", description: "Huruf K bila bertemu huruf M" },
-            { from: "p", to: "ᨄᨛ", right: "t", description: "Huruf P bila bertemu huruf T" },
-            { from: "f", to: "ᨄᨛ", right: "t", description: "Huruf F bila bertemu huruf T" },
-            { from: "v", to: "ᨄᨛ", right: "t", description: "Huruf V bila bertemu huruf T" },
-            { from: "p", to: "ᨄᨛ", right: "s", description: "Huruf P bila bertemu huruf S" },
-            { from: "qha", to: "ᨀ" },
-            { from: "qhi", to: "ᨀᨗ" },
-            { from: "qhy", to: "ᨀᨗ" },
-            { from: "qhw", to: "ᨀᨘ" },
-            { from: "qhu", to: "ᨀᨘ" },
-            { from: "qhé", to: "ᨀᨙ" },
-            { from: "qho", to: "ᨀᨚ" },
-            { from: "qhe", to: "ᨀᨛ" },
-            { from: "nya", to: "ᨎ" },
-            { from: "nyi", to: "ᨎᨗ" },
-            { from: "nyy", to: "ᨎᨗ" },
-            { from: "nyu", to: "ᨎᨘ" },
-            { from: "nyw", to: "ᨎᨘ" },
-            { from: "nyé", to: "ᨎᨙ" },
-            { from: "nyo", to: "ᨎᨚ" },
-            { from: "nye", to: "ᨎᨛ" },
-            { from: "nca", to: "ᨏ" },
-            { from: "nci", to: "ᨏᨗ" },
-            { from: "ncy", to: "ᨏᨗ" },
-            { from: "ncu", to: "ᨏᨘ" },
-            { from: "ncw", to: "ᨏᨘ" },
-            { from: "ncé", to: "ᨏᨙ" },
-            { from: "nco", to: "ᨏᨚ" },
-            { from: "nce", to: "ᨏᨛ" },
-            { from: "ncha", to: "ᨏ" },
-            { from: "nchi", to: "ᨏᨗ" },
-            { from: "nchy", to: "ᨏᨗ" },
-            { from: "nchu", to: "ᨏᨘ" },
-            { from: "nchw", to: "ᨏᨘ" },
-            { from: "nché", to: "ᨏᨙ" },
-            { from: "ncho", to: "ᨏᨚ" },
-            { from: "nche", to: "ᨏᨛ" },
-            { from: "nc", to: "ᨏᨛ", right: "l", description: "Huruf NC jumpa huruf L" },
-            { from: "nc", to: "ᨏᨛ", right: "r", description: "Huruf NC jumpa huruf R" },
-            { from: "kha", to: "ᨖ" },
-            { from: "khi", to: "ᨖᨗ" },
-            { from: "khu", to: "ᨖᨘ" },
-            { from: "khé", to: "ᨖᨙ" },
-            { from: "kho", to: "ᨖᨚ" },
-            { from: "khe", to: "ᨖᨛ" },
-            { from: "kh", to: "ᨖᨛ", hasLeft: true, right: "" },
-            { from: "gha", to: "ᨁ" },
-            { from: "ghi", to: "ᨁᨗ" },
-            { from: "ghy", to: "ᨁᨗ" },
-            { from: "ghw", to: "ᨁᨘ" },
-            { from: "ghu", to: "ᨁᨘ" },
-            { from: "ghé", to: "ᨁᨙ" },
-            { from: "gho", to: "ᨁᨚ" },
-            { from: "ghe", to: "ᨁᨛ" },
-            { from: "ngha", to: "ᨂ" },
-            { from: "nghi", to: "ᨂᨗ" },
-            { from: "nghy", to: "ᨂᨗ" },
-            { from: "nghw", to: "ᨂᨘ" },
-            { from: "nghu", to: "ᨂᨘ" },
-            { from: "nghé", to: "ᨂᨙ" },
-            { from: "ngho", to: "ᨂᨚ" },
-            { from: "nghe", to: "ᨂᨛ" },
-            { from: "nkha", to: "ᨃ" },
-            { from: "nkhi", to: "ᨃᨗ" },
-            { from: "nkhy", to: "ᨃᨗ" },
-            { from: "nkhw", to: "ᨃᨘ" },
-            { from: "nkhu", to: "ᨃᨘ" },
-            { from: "nkhé", to: "ᨃᨙ" },
-            { from: "nkho", to: "ᨃᨚ" },
-            { from: "nkhe", to: "ᨃᨛ" },
-            { from: "ngkha", to: "ᨃ" },
-            { from: "ngkhi", to: "ᨃᨗ" },
-            { from: "ngkhy", to: "ᨃᨗ" },
-            { from: "ngkhw", to: "ᨃᨘ" },
-            { from: "ngkhu", to: "ᨃᨘ" },
-            { from: "ngkhé", to: "ᨃᨙ" },
-            { from: "ngkho", to: "ᨃᨚ" },
-            { from: "ngkhe", to: "ᨃᨛ" },
-            { from: "pha", to: "ᨄ" },
-            { from: "phi", to: "ᨄᨗ" },
-            { from: "phy", to: "ᨄᨗ" },
-            { from: "phw", to: "ᨄᨘ" },
-            { from: "phu", to: "ᨄᨘ" },
-            { from: "phé", to: "ᨄᨙ" },
-            { from: "pho", to: "ᨄᨚ" },
-            { from: "phe", to: "ᨄᨛ" },
-            { from: "fha", to: "ᨄ" },
-            { from: "fhi", to: "ᨄᨗ" },
-            { from: "fhy", to: "ᨄᨗ" },
-            { from: "fhw", to: "ᨄᨘ" },
-            { from: "fhu", to: "ᨄᨘ" },
-            { from: "fhé", to: "ᨄᨙ" },
-            { from: "fho", to: "ᨄᨚ" },
-            { from: "fhe", to: "ᨄᨛ" },
-            { from: "vha", to: "ᨄ" },
-            { from: "vhi", to: "ᨄᨗ" },
-            { from: "vhy", to: "ᨄᨗ" },
-            { from: "vhu", to: "ᨄᨘ" },
-            { from: "vhé", to: "ᨄᨙ" },
-            { from: "vho", to: "ᨄᨚ" },
-            { from: "vhe", to: "ᨄᨛ" },
-            { from: "bha", to: "ᨅ", left: "" },
-            { from: "bhi", to: "ᨅᨗ", left: "" },
-            { from: "bhy", to: "ᨅᨗ", left: "" },
-            { from: "bhw", to: "ᨅᨘ", left: "" },
-            { from: "bhu", to: "ᨅᨘ", left: "" },
-            { from: "bhé", to: "ᨅᨙ", left: "" },
-            { from: "bho", to: "ᨅᨚ", left: "" },
-            { from: "bhe", to: "ᨅᨛ", left: "" },
-            { from: "mha", to: "ᨆ", left: "" },
-            { from: "mhi", to: "ᨆᨗ", left: "" },
-            { from: "mhy", to: "ᨆᨗ", left: "" },
-            { from: "mhu", to: "ᨆᨘ", left: "" },
-            { from: "mhw", to: "ᨆᨘ", left: "" },
-            { from: "mhé", to: "ᨆᨙ", left: "" },
-            { from: "mho", to: "ᨆᨚ", left: "" },
-            { from: "mhe", to: "ᨆᨛ", left: "" },
-            { from: "tha", to: "ᨈ" },
-            { from: "thi", to: "ᨈᨗ" },
-            { from: "thy", to: "ᨈᨗ" },
-            { from: "thu", to: "ᨈᨘ" },
-            { from: "thw", to: "ᨈᨘ" },
-            { from: "thé", to: "ᨈᨙ" },
-            { from: "tho", to: "ᨈᨚ" },
-            { from: "the", to: "ᨈᨛ" },
-            { from: "dha", to: "ᨉ" },
-            { from: "dhi", to: "ᨉᨗ" },
-            { from: "dhy", to: "ᨉᨗ" },
-            { from: "dhu", to: "ᨉᨘ" },
-            { from: "dhw", to: "ᨉᨘ", description: "Huruf D dan W bersatu, W menjadi U" },
-            { from: "dhé", to: "ᨉᨙ" },
-            { from: "dho", to: "ᨉᨚ" },
-            { from: "dhe", to: "ᨉᨛ" },
-            { from: "nha", to: "ᨊ" },
-            { from: "nhi", to: "ᨊᨗ" },
-            { from: "nhy", to: "ᨊᨗ" },
-            { from: "nhu", to: "ᨊᨘ" },
-            { from: "nhw", to: "ᨊᨘ" },
-            { from: "nhé", to: "ᨊᨙ" },
-            { from: "nho", to: "ᨊᨚ" },
-            { from: "nhe", to: "ᨊᨛ" },
-            { from: "cha", to: "ᨌ" },
-            { from: "chi", to: "ᨌᨗ" },
-            { from: "chy", to: "ᨌᨗ" },
-            { from: "chu", to: "ᨌᨘ" },
-            { from: "chw", to: "ᨌᨘ" },
-            { from: "ché", to: "ᨌᨙ" },
-            { from: "cho", to: "ᨌᨚ" },
-            { from: "ce", to: "ᨌᨛ" },
-            { from: "jha", to: "ᨍ" },
-            { from: "jhi", to: "ᨍᨗ" },
-            { from: "jhy", to: "ᨍᨗ" },
-            { from: "jhu", to: "ᨍᨘ" },
-            { from: "jhw", to: "ᨍᨘ" },
-            { from: "jhé", to: "ᨍᨙ" },
-            { from: "jho", to: "ᨍᨚ" },
-            { from: "jhe", to: "ᨍᨛ" },
-            { from: "yha", to: "ᨐ" },
-            { from: "yhi", to: "ᨐᨗ" },
-            { from: "yhw", to: "ᨐᨘ" },
-            { from: "yhu", to: "ᨐᨘ" },
-            { from: "yhé", to: "ᨐᨙ" },
-            { from: "yho", to: "ᨐᨚ" },
-            { from: "yhe", to: "ᨐᨛ" },
-            { from: "rha", to: "ᨑ", left: " " },
-            { from: "rhi", to: "ᨑᨗ", left: " " },
-            { from: "rhy", to: "ᨑᨗ", left: " " },
-            { from: "rhu", to: "ᨑᨘ", left: " " },
-            { from: "rhw", to: "ᨑᨘ", left: " " },
-            { from: "rhé", to: "ᨑᨙ", left: " " },
-            { from: "rho", to: "ᨑᨚ", left: " " },
-            { from: "rhe", to: "ᨑᨛ", left: " " },
-            { from: "rha", to: "ᨑ", hasLeft: false },
-            { from: "rhi", to: "ᨑᨗ", hasLeft: false },
-            { from: "rhy", to: "ᨑᨗ", hasLeft: false },
-            { from: "rhu", to: "ᨑᨘ", hasLeft: false },
-            { from: "rhw", to: "ᨑᨘ", hasLeft: false },
-            { from: "rhé", to: "ᨑᨙ", hasLeft: false },
-            { from: "rho", to: "ᨑᨚ", hasLeft: false },
-            { from: "rhe", to: "ᨑᨛ", hasLeft: false },
-            { from: "lhe", to: "ᨒᨛ" },
-            { from: "wha", to: "ᨓ" },
-            { from: "whi", to: "ᨓᨗ" },
-            { from: "why", to: "ᨓᨗ" },
-            { from: "whu", to: "ᨓᨘ" },
-            { from: "whé", to: "ᨓᨙ" },
-            { from: "who", to: "ᨓᨚ" },
-            { from: "whe", to: "ᨓᨛ" },
-            { from: "ka", to: "ᨀ" },
-            { from: "ki", to: "ᨀᨗ" },
-            { from: "ky", to: "ᨀᨗ" },
-            { from: "kw", to: "ᨀᨘ" },
-            { from: "ku", to: "ᨀᨘ" },
-            { from: "ké", to: "ᨀᨙ" },
-            { from: "ko", to: "ᨀᨚ" },
-            { from: "ke", to: "ᨀᨛ" },
-            { from: "k", to: "ᨀᨛ", right: "r", description: "Huruf K bila bertemu huruf R" },
-            { from: "k", to: "ᨀᨛ", right: "l", description: "Huruf K bila bertemu huruf L" },
-            { from: "k", to: "ᨀᨛ", right: "d", description: "Huruf K bila bertemu huruf D" },
-            { from: "qa", to: "ᨀ" },
-            { from: "qi", to: "ᨀᨗ" },
-            { from: "qy", to: "ᨀᨗ" },
-            { from: "qw", to: "ᨀᨘ" },
-            { from: "qu", to: "ᨀᨘ" },
-            { from: "qé", to: "ᨀᨙ" },
-            { from: "qo", to: "ᨀᨚ" },
-            { from: "qe", to: "ᨀᨛ" },
-            { from: "q", to: "ᨀᨛ", right: "r", description: "Huruf K bila bertemu huruf R" },
-            { from: "q", to: "ᨀᨛ", right: "l", description: "Huruf K bila bertemu huruf L" },
-            { from: "q", to: "ᨀᨛ", right: "d", description: "Huruf K bila bertemu huruf D" },
-            { from: "ga", to: "ᨁ" },
-            { from: "gi", to: "ᨁᨗ" },
-            { from: "gy", to: "ᨁᨗ" },
-            { from: "gw", to: "ᨁᨘ" },
-            { from: "gu", to: "ᨁᨘ" },
-            { from: "gé", to: "ᨁᨙ" },
-            { from: "go", to: "ᨁᨚ" },
-            { from: "ge", to: "ᨁᨛ" },
-            { from: "ng", to: "ᨂᨛ", right: "r", description: "Huruf NG bila bertemu huruf R" },
-            { from: "g", to: "ᨁᨛ", right: "r", description: "Huruf G bila bertemu huruf R" },
-            { from: "g", to: "ᨁᨛ", right: "l", description: "Huruf G bila bertemu huruf L" },
-            { from: "g", to: "ᨁᨛ", right: "j", description: "Huruf G bila bertemu huruf J" },
-            { from: "nga", to: "ᨂ" },
-            { from: "ngi", to: "ᨂᨗ" },
-            { from: "ngy", to: "ᨂᨗ" },
-            { from: "ngw", to: "ᨂᨘ" },
-            { from: "ngu", to: "ᨂᨘ" },
-            { from: "ngé", to: "ᨂᨙ" },
-            { from: "ngo", to: "ᨂᨚ" },
-            { from: "nge", to: "ᨂᨛ" },
-            { from: "n", to: "ᨂᨛ", right: "s", description: "Huruf N bila jumpa huruf S" },
-            { from: "nka", to: "ᨃ" },
-            { from: "nki", to: "ᨃᨗ" },
-            { from: "nky", to: "ᨃᨗ" },
-            { from: "nkw", to: "ᨃᨘ" },
-            { from: "nku", to: "ᨃᨘ" },
-            { from: "nké", to: "ᨃᨙ" },
-            { from: "nko", to: "ᨃᨚ" },
-            { from: "nke", to: "ᨃᨛ" },
-            { from: "ngka", to: "ᨃ" },
-            { from: "ngki", to: "ᨃᨗ" },
-            { from: "ngky", to: "ᨃᨗ" },
-            { from: "ngkw", to: "ᨃᨘ" },
-            { from: "ngku", to: "ᨃᨘ" },
-            { from: "ngké", to: "ᨃᨙ" },
-            { from: "ngko", to: "ᨃᨚ" },
-            { from: "ngke", to: "ᨃᨛ" },
-            { from: "pa", to: "ᨄ" },
-            { from: "pi", to: "ᨄᨗ" },
-            { from: "py", to: "ᨄᨗ" },
-            { from: "pw", to: "ᨄᨘ" },
-            { from: "pu", to: "ᨄᨘ" },
-            { from: "pé", to: "ᨄᨙ" },
-            { from: "po", to: "ᨄᨚ" },
-            { from: "pe", to: "ᨄᨛ" },
-            { from: "p", to: "ᨄᨛ", right: "r", description: "Huruf P bila jumpa huruf R" },
-            { from: "p", to: "ᨄᨛ", right: "l", description: "Huruf P bila jumpa huruf L" },
-            { from: "fa", to: "ᨄ" },
-            { from: "fi", to: "ᨄᨗ" },
-            { from: "fy", to: "ᨄᨗ" },
-            { from: "fw", to: "ᨄᨘ" },
-            { from: "fu", to: "ᨄᨘ" },
-            { from: "fé", to: "ᨄᨙ" },
-            { from: "fo", to: "ᨄᨚ" },
-            { from: "fe", to: "ᨄᨛ" },
-            { from: "f", to: "ᨄᨛ", right: "r", description: "Huruf F bila jumpa huruf R" },
-            { from: "f", to: "ᨄᨛ", right: "l", description: "Huruf F bila jumpa huruf L" },
-            { from: "va", to: "ᨄ" },
-            { from: "vi", to: "ᨄᨗ" },
-            { from: "vy", to: "ᨄᨗ" },
-            { from: "vu", to: "ᨄᨘ" },
-            { from: "vé", to: "ᨄᨙ" },
-            { from: "vo", to: "ᨄᨚ" },
-            { from: "ve", to: "ᨄᨛ" },
-            { from: "ba", to: "ᨅ" },
-            { from: "bi", to: "ᨅᨗ" },
-            { from: "by", to: "ᨅᨗ" },
-            { from: "bw", to: "ᨅᨘ" },
-            { from: "bu", to: "ᨅᨘ" },
-            { from: "bé", to: "ᨅᨙ" },
-            { from: "bo", to: "ᨅᨚ" },
-            { from: "be", to: "ᨅᨛ" },
-            { from: "b", to: "ᨅᨛ", right: "r", description: "Huruf B bila jumpa huruf R" },
-            { from: "b", to: "ᨅᨛ", right: "l", description: "Huruf B bila jumpa huruf L" },
-            { from: "b", to: "ᨅᨛ", right: "d", description: "Huruf B bila jumpa huruf D" },
-            { from: "b", to: "ᨅᨛ", right: "h", description: "Huruf B bila jumpa huruf H" },
-            { from: "ma", to: "ᨆ" },
-            { from: "mi", to: "ᨆᨗ" },
-            { from: "my", to: "ᨆᨗ" },
-            { from: "mu", to: "ᨆᨘ" },
-            { from: "mw", to: "ᨆᨘ" },
-            { from: "mé", to: "ᨆᨙ" },
-            { from: "mo", to: "ᨆᨚ" },
-            { from: "me", to: "ᨆᨛ" },
-            { from: "m", to: "ᨆᨛ", right: "l", description: "Huruf M bila jumpa huruf L" },
-            { from: "m", to: "ᨆᨛ", right: "r", description: "Huruf M bila jumpa huruf R" },
-            { from: "m", to: "ᨆᨛ", right: "d", description: "Huruf M bila jumpa huruf D" },
-            { from: "m", to: "ᨆᨛ", right: "z", description: "Huruf M bila jumpa huruf Z" },
-            { from: "m", to: "ᨆᨛ", right: "s", description: "Huruf M bila jumpa huruf S" },
-            { from: "mpa", to: "ᨇ" },
-            { from: "mpi", to: "ᨇᨗ" },
-            { from: "mpy", to: "ᨇᨗ" },
-            { from: "mpu", to: "ᨇᨘ" },
-            { from: "mpw", to: "ᨇᨘ" },
-            { from: "mpé", to: "ᨇᨙ" },
-            { from: "mpo", to: "ᨇᨚ" },
-            { from: "mpe", to: "ᨇᨛ" },
-            { from: "npa", to: "ᨇ" },
-            { from: "npi", to: "ᨇᨗ" },
-            { from: "npy", to: "ᨇᨗ" },
-            { from: "npu", to: "ᨇᨘ" },
-            { from: "npw", to: "ᨇᨘ" },
-            { from: "npé", to: "ᨇᨙ" },
-            { from: "npo", to: "ᨇᨚ" },
-            { from: "npe", to: "ᨇᨛ" },
-            { from: "nfa", to: "ᨇ" },
-            { from: "nfi", to: "ᨇᨗ" },
-            { from: "nfy", to: "ᨇᨗ" },
-            { from: "nfu", to: "ᨇᨘ" },
-            { from: "nfw", to: "ᨇᨘ" },
-            { from: "nfé", to: "ᨇᨙ" },
-            { from: "nfo", to: "ᨇᨚ" },
-            { from: "nfe", to: "ᨇᨛ" },
-            { from: "ta", to: "ᨈ" },
-            { from: "ti", to: "ᨈᨗ" },
-            { from: "ty", to: "ᨈᨗ" },
-            { from: "tu", to: "ᨈᨘ" },
-            { from: "tw", to: "ᨈᨘ" },
-            { from: "té", to: "ᨈᨙ" },
-            { from: "to", to: "ᨈᨚ" },
-            { from: "te", to: "ᨈᨛ" },
-            { from: "t", to: "ᨈᨛ", right: "r", description: "Huruf T bila jumpa huruf R" },
-            { from: "t", to: "ᨈᨛ", right: "n", description: "Huruf T bila jumpa huruf N" },
-            { from: "t", to: "ᨈᨛ", right: "l", description: "Huruf T bila jumpa huruf L" },
-            { from: "t", to: "ᨈᨛ", right: "b", description: "Huruf T bila jumpa huruf B" },
-            { from: "da", to: "ᨉ" },
-            { from: "di", to: "ᨉᨗ" },
-            { from: "dy", to: "ᨉᨗ" },
-            { from: "du", to: "ᨉᨘ" },
-            { from: "dw", to: "ᨉᨘ", description: "Huruf D dan W bersatu, W menjadi U" },
-            { from: "dé", to: "ᨉᨙ" },
-            { from: "do", to: "ᨉᨚ" },
-            { from: "de", to: "ᨉᨛ" },
-            { from: "d", to: "ᨉᨛ", right: "r", description: "Huruf D bertemu R" },
-            { from: "na", to: "ᨊ" },
-            { from: "ni", to: "ᨊᨗ" },
-            { from: "ny", to: "", right: "ny" },
-            { from: "ny", to: "ᨊᨗ" },
-            { from: "nu", to: "ᨊᨘ" },
-            { from: "nw", to: "ᨊᨘ" },
-            { from: "né", to: "ᨊᨙ" },
-            { from: "no", to: "ᨊᨚ" },
-            { from: "ne", to: "ᨊᨛ" },
-            { from: "nra", to: "ᨋ" },
-            { from: "nri", to: "ᨋᨗ" },
-            { from: "nry", to: "ᨋᨗ" },
-            { from: "nru", to: "ᨋᨘ" },
-            { from: "nrw", to: "ᨋᨘ" },
-            { from: "nré", to: "ᨋᨙ" },
-            { from: "nro", to: "ᨋᨚ" },
-            { from: "nre", to: "ᨋᨛ" },
-            { from: "ndra", to: "ᨋ" },
-            { from: "ndri", to: "ᨋᨗ" },
-            { from: "ndry", to: "ᨋᨗ" },
-            { from: "ndrw", to: "ᨋᨘ" },
-            { from: "ndru", to: "ᨋᨘ" },
-            { from: "ndré", to: "ᨋᨙ" },
-            { from: "ndro", to: "ᨋᨚ" },
-            { from: "ndre", to: "ᨋᨛ" },
-            { from: "ca", to: "ᨌ" },
-            { from: "ci", to: "ᨌᨗ" },
-            { from: "cy", to: "ᨌᨗ" },
-            { from: "cu", to: "ᨌᨘ" },
-            { from: "cw", to: "ᨌᨘ" },
-            { from: "cé", to: "ᨌᨙ" },
-            { from: "co", to: "ᨌᨚ" },
-            { from: "ce", to: "ᨌᨛ" },
-            { from: "c", to: "ᨌᨛ", right: "r", description: "Huruf K bila bertemu huruf R" },
-            { from: "c", to: "ᨌᨛ", right: "l", description: "Huruf K bila bertemu huruf L" },
-            { from: "ja", to: "ᨍ" },
-            { from: "ji", to: "ᨍᨗ" },
-            { from: "jy", to: "ᨍᨗ" },
-            { from: "ju", to: "ᨍᨘ" },
-            { from: "jw", to: "ᨍᨘ" },
-            { from: "jé", to: "ᨍᨙ" },
-            { from: "jo", to: "ᨍᨚ" },
-            { from: "je", to: "ᨍᨛ" },
-            { from: "ia", to: "ᨐ" },
-            { from: "iu", to: "ᨐᨘ" },
-            { from: "ié", to: "ᨐᨙ" },
-            { from: "io", to: "ᨐᨚ" },
-            { from: "ya", to: "ᨐ" },
-            { from: "yi", to: "ᨐᨗ" },
-            { from: "yw", to: "ᨐᨘ" },
-            { from: "yu", to: "ᨐᨘ" },
-            { from: "yé", to: "ᨐᨙ" },
-            { from: "yo", to: "ᨐᨚ" },
-            { from: "ye", to: "ᨐᨛ" },
-            { from: "ra", to: "ᨑ" },
-            { from: "ri", to: "ᨑᨗ" },
-            { from: "ry", to: "ᨑᨗ" },
-            { from: "ru", to: "ᨑᨘ" },
-            { from: "rw", to: "ᨑᨘ" },
-            { from: "ré", to: "ᨑᨙ" },
-            { from: "ro", to: "ᨑᨚ" },
-            { from: "re", to: "ᨑᨛ" },
-            { from: "r", to: "ᨑ", left: "ᨀ", description: "Akhiran R bila didahului bunyi KA" },
-            { from: "r", to: "ᨑ", left: "ᨈ", description: "Akhiran R bila didahului bunyi TA" },
-            { from: "r", to: "", right: "r", description: "Huruf R hilang bila jumpa huruf R" },
-            { from: "r", to: "ᨑᨘ", left: "ᨘ", description: "Akhiran R bila didahului bunyi U" },
-            { from: "r", to: "ᨑᨛ", left: "ᨛ", description: "Akhiran R bila didahului bunyi E pepet" },
-            { from: "r", to: "ᨑᨚ", left: "ᨚ", description: "Akhiran R bila didahului bunyi O" },
-            { from: "r", to: "ᨑᨛ", right: "t", description: "Huruf R bila jumpa huruf T" },
-            { from: "r", to: "ᨑᨛ", right: "l", description: "Huruf R bila jumpa huruf L" },
-            { from: "r", to: "ᨑᨛ", right: "m", description: "Huruf R bila jumpa huruf M" },
-            { from: "r", to: "ᨑᨙ", left: "ᨙ", description: "Akhiran R bila didahului bunyi É taling" },
-            { from: "r", to: "ᨑᨛ", left: "ᨗ", description: "Akhiran R bila didahului bunyi I" },
-            { from: "la", to: "ᨒ" },
-            { from: "li", to: "ᨒᨗ" },
-            { from: "ly", to: "ᨒᨗ" },
-            { from: "lw", to: "ᨒᨘ" },
-            { from: "lu", to: "ᨒᨘ" },
-            { from: "lé", to: "ᨒᨙ" },
-            { from: "lo", to: "ᨒᨚ" },
-            { from: "le", to: "ᨒᨛ" },
-            { from: "lla", to: "ᨒ" },
-            { from: "lli", to: "ᨒᨗ" },
-            { from: "lly", to: "ᨒᨗ" },
-            { from: "llw", to: "ᨒᨘ" },
-            { from: "llu", to: "ᨒᨘ" },
-            { from: "llé", to: "ᨒᨙ" },
-            { from: "llo", to: "ᨒᨚ" },
-            { from: "lle", to: "ᨒᨛ" },
-            { from: "l", to: "ᨒ", left: "ᨕ", description: "Akhiran L bila sebelumnya huruf A" },
-            { from: "l", to: "ᨒ", left: "ᨁ", description: "Akhiran L bila sebelumnya huruf GA" },
-            { from: "l", to: "ᨒᨛ", left: "ᨔ", description: "Akhiran L bila sebelumnya huruf SA" },
-            { from: "l", to: "ᨒᨛ", left: "ᨀ", description: "Akhiran L bila sebelumnya huruf KA" },
-            { from: "l", to: "ᨒᨛ", left: "ᨗ", description: "Akhiran L bila didahului bunyi I" },
-            { from: "l", to: "ᨒᨛ", left: "ᨛ", description: "Akhiran L bila didahului bunyi E pepet" },
-            { from: "l", to: "ᨒᨚ", left: "ᨚ", description: "Akhiran L bila didahului bunyi O" },
-            { from: "l", to: "ᨒᨘ", left: "ᨘ", description: "Akhiran L bila didahului bunyi U" },
-            { from: "l", to: "ᨒᨙ", left: "ᨙ", description: "Akhiran L bila didahului bunyi É taling" },
-            { from: "lha", to: "ᨒ" },
-            { from: "lhi", to: "ᨒᨗ" },
-            { from: "lhy", to: "ᨒᨗ" },
-            { from: "lhw", to: "ᨒᨘ" },
-            { from: "lhu", to: "ᨒᨘ" },
-            { from: "lhé", to: "ᨒᨙ" },
-            { from: "lho", to: "ᨒᨚ" },
-            { from: "wa", to: "ᨓ" },
-            { from: "wi", to: "ᨓᨗ" },
-            { from: "wy", to: "ᨓᨗ" },
-            { from: "wu", to: "ᨓᨘ" },
-            { from: "wé", to: "ᨓᨙ" },
-            { from: "wo", to: "ᨓᨚ" },
-            { from: "we", to: "ᨓᨛ" },
-            { from: "ua", to: "ᨓ" },
-            { from: "ui", to: "ᨓᨗ" },
-            { from: "y", to: "ᨓᨗ", hasLeft: true, left: "ᨘ" },
-            { from: "ué", to: "ᨓᨙ" },
-            { from: "uo", to: "ᨓᨚ" },
-            { from: "ue", to: "ᨓᨛ" },
-            { from: "sya", to: "ᨔ" },
-            { from: "syi", to: "ᨔᨗ" },
-            { from: "syu", to: "ᨔᨘ" },
-            { from: "syé", to: "ᨔᨙ" },
-            { from: "syo", to: "ᨔᨚ" },
-            { from: "sye", to: "ᨔᨛ" },
-            { from: "sa", to: "ᨔ" },
-            { from: "si", to: "ᨔᨗ" },
-            { from: "sy", to: "ᨔᨗ" },
-            { from: "su", to: "ᨔᨘ" },
-            { from: "sw", to: "ᨔᨘ" },
-            { from: "sé", to: "ᨔᨙ" },
-            { from: "so", to: "ᨔᨚ" },
-            { from: "se", to: "ᨔᨛ" },
-            { from: "s", to: "ᨔᨛ", right: "t" },
-            { from: "s", to: "ᨔᨛ", right: "l" },
-            { from: "s", to: "ᨔᨛ", right: "r" },
-            { from: "s", to: "", right: "s" },
-            { from: "s", to: "ᨔᨗ", left: "ᨗ" },
-            { from: "s", to: "ᨔᨚ", left: "ᨚ" },
-            { from: "s", to: "ᨔᨛ", left: "ᨛ" },
-            { from: "s", to: "ᨔᨛ", left: "ᨙ" },
-            { from: "s", to: "ᨔᨘ", left: "ᨘ" },
-            { from: "s", to: "ᨔᨛ", left: "ᨅ" },
-            { from: "sy", to: "ᨔᨗ", left: "ᨗ" },
-            { from: "sy", to: "ᨔᨛ", left: "ᨛ" },
-            { from: "sy", to: "ᨔᨛ", left: "ᨙ" },
-            { from: "sy", to: "ᨔᨘ", left: "ᨘ" },
-            { from: "sy", to: "ᨔᨛ", left: "ᨅ" },
-            { from: "sy", to: "ᨔᨛ", right: "t" },
-            { from: "sy", to: "ᨔᨛ", right: "l" },
-            { from: "sh", to: "ᨔᨗ", left: "ᨗ" },
-            { from: "sh", to: "ᨔᨛ", left: "ᨛ" },
-            { from: "sh", to: "ᨔᨛ", left: "ᨙ" },
-            { from: "sh", to: "ᨔᨘ", left: "ᨘ" },
-            { from: "sh", to: "ᨔᨛ", left: "ᨅ" },
-            { from: "sh", to: "ᨔᨛ", right: "t" },
-            { from: "sh", to: "ᨔᨛ", right: "l" },
-            { from: "za", to: "ᨔ" },
-            { from: "zi", to: "ᨔᨗ" },
-            { from: "zy", to: "ᨔᨗ" },
-            { from: "zu", to: "ᨔᨘ" },
-            { from: "zw", to: "ᨔᨘ" },
-            { from: "zé", to: "ᨔᨙ" },
-            { from: "z", to: "ᨔᨛ", left: "ᨗ" },
-            { from: "z", to: "ᨔᨛ", left: "ᨚ" },
-            { from: "z", to: "ᨔᨛ", left: "ᨛ" },
-            { from: "z", to: "ᨔᨛ", left: "ᨙ" },
-            { from: "z", to: "ᨔᨘ", left: "ᨘ" },
-            { from: "zo", to: "ᨔᨚ" },
-            { from: "ze", to: "ᨔᨛ" },
-            { from: "ha", to: "ᨖ" },
-            { from: "hi", to: "ᨖᨗ" },
-            { from: "hy", to: "ᨖᨗ" },
-            { from: "hu", to: "ᨖᨘ" },
-            { from: "hw", to: "ᨖᨘ" },
-            { from: "hé", to: "ᨖᨙ" },
-            { from: "ho", to: "ᨖᨚ" },
-            { from: "he", to: "ᨖᨛ" },
-            { from: "h", to: "ᨖᨛ", right: "m" },
-            { from: "h", to: "ᨖᨛ", right: "r" },
-            { from: "h", to: "ᨖᨛ", right: "s" },
-            { from: "f", to: "ᨄᨛ", right: "s" },
-            { from: "h", to: "ᨖᨛ", right: "l" },
-            { from: "r", to: "ᨑ", hasLeft: true },
-            { from: "s", to: "ᨔᨛ", hasLeft: true },
-            { from: "z", to: "ᨔᨛ", hasLeft: true },
-            { from: "l", to: "ᨒᨛ", hasLeft: true },
-            { from: "w", to: "ᨓᨘ", hasLeft: true },
-            { from: "y", to: "", left: "ᨙ" },
-            { from: "y", to: "", left: "ᨗ" },
-            { from: "y", to: "", left: "ᨛ" },
-            { from: "y", to: "ᨕᨗ", left: "ᨚ" },
-            { from: "y", to: "ᨙ", hasLeft: true },
-            { from: "j", to: "", right: "j" },
-            { from: "j", to: "ᨍᨛ", hasLeft: true },
-            { from: "l", to: "", right: "l" },
-            { from: "a", to: "ᨓ", left: "ᨘ" },
-            { from: "i", to: "ᨓᨗ", left: "ᨘ" },
-            { from: "é", to: "ᨓᨙ", left: "ᨘ" },
-            { from: "o", to: "ᨓᨚ", left: "ᨘ" },
-            { from: "e", to: "ᨓᨛ", left: "ᨘ" },
-            { from: "k", to: "ᨀᨛ", right: "b" },
-            { from: "q", to: "ᨀᨛ", right: "b" },
-            { from: "n", to: "ᨊᨛ", right: "l" },
-            { from: "n", to: "ᨊᨛ", right: "z" },
-            { from: "ngk", to: "ᨃᨛ", right: "l" },
-            { from: "ngk", to: "ᨃᨛ", right: "r" },
-            { from: "nk", to: "ᨃᨛ", right: "l" },
-            { from: "nk", to: "ᨃᨛ", right: "r" },
-            { from: "a", to: "ᨐ", left: "ᨗ" },
-            { from: "u", to: "ᨐᨘ", left: "ᨗ" },
-            { from: "é", to: "ᨐᨙ", left: "ᨗ" },
-            { from: "o", to: "ᨐᨚ", left: "ᨗ" },
-            { from: "e", to: "ᨐᨛ", left: "ᨗ" },
-            { from: "a", to: "ᨕ" },
-            { from: "i", to: "ᨕᨗ" },
-            { from: "u", to: "ᨕᨘ" },
-            { from: "é", to: "ᨕᨙ" },
-            { from: "o", to: "ᨕᨚ" },
-            { from: "e", to: "ᨕᨛ" },
-            { from: "xa", to: "ᨔ", left: " " },
-            { from: "xi", to: "ᨔᨗ", left: " " },
-            { from: "xy", to: "ᨔᨗ", left: " " },
-            { from: "xu", to: "ᨔᨘ", left: " " },
-            { from: "xw", to: "ᨔᨘ", left: " " },
-            { from: "xé", to: "ᨔᨙ", left: " " },
-            { from: "xo", to: "ᨔᨚ", left: " " },
-            { from: "xe", to: "ᨔᨛ", left: " " },
-            { from: "xa", to: "ᨀᨛᨔᨛ", hasLeft: true },
-            { from: "xi", to: "ᨀᨛᨔᨗ", hasLeft: true },
-            { from: "xy", to: "ᨀᨛᨔᨗ", hasLeft: true },
-            { from: "xu", to: "ᨀᨛᨔᨘ", hasLeft: true },
-            { from: "xw", to: "ᨀᨛᨔᨘ", hasLeft: true },
-            { from: "xé", to: "ᨀᨛᨔᨙ", hasLeft: true },
-            { from: "xo", to: "ᨀᨛᨔᨚ", hasLeft: true },
-            { from: "xe", to: "ᨀᨛᨔᨛ", hasLeft: true },
-            { from: "x", to: "", right: "x" }
+            {"from":"iyya","to":"ᨐᨗ"},
+            {"from":".","to":"᨟"},
+            {"from":",","to":"᨞"},
+            {"from":"sha","to":"ᨔ"},
+            {"from":"l","to":"ᨒᨛ","right":"m","description":"L jumpa M"},
+            {"from":"g","to":"","left":"n","right":"m","description":"G jumpa M"},
+            {"from":"g","to":"ᨁᨛ","right":"m","description":"G jumpa M"},
+            {"from":"shi","to":"ᨔᨗ"},
+            {"from":"shy","to":"ᨔᨗ"},
+            {"from":"shw","to":"ᨔᨘ"},
+            {"from":"shu","to":"ᨔᨘ"},
+            {"from":"shé","to":"ᨔᨙ"},
+            {"from":"sho","to":"ᨔᨚ"},
+            {"from":"she","to":"ᨔᨛ"},
+            {"from":"ng","to":"ᨂᨛ","right":"l","description":"Huruf NG bila bertemu huruf L"},
+            {"from":"ng","to":"ᨂᨛ","right":"s","description":"Huruf NG bila bertemu huruf S"},
+            {"from":"b","to":"ᨅᨛ","right":"s","description":"Huruf B bila bertemu huruf S"},
+            {"from":"k","to":"ᨀᨛ","right":"m","description":"Huruf K bila bertemu huruf M"},
+            {"from":"p","to":"ᨄᨛ","right":"t","description":"Huruf P bila bertemu huruf T"},
+            {"from":"f","to":"ᨄᨛ","right":"t","description":"Huruf F bila bertemu huruf T"},
+            {"from":"v","to":"ᨄᨛ","right":"t","description":"Huruf V bila bertemu huruf T"},
+            {"from":"p","to":"ᨄᨛ","right":"s","description":"Huruf P bila bertemu huruf S"},
+            {"from":"qha","to":"ᨀ"},
+            {"from":"qhi","to":"ᨀᨗ"},
+            {"from":"qhy","to":"ᨀᨗ"},
+            {"from":"qhw","to":"ᨀᨘ"},
+            {"from":"qhu","to":"ᨀᨘ"},
+            {"from":"qhé","to":"ᨀᨙ"},
+            {"from":"qho","to":"ᨀᨚ"},
+            {"from":"qhe","to":"ᨀᨛ"},
+            {"from":"nya","to":"ᨎ"},
+            {"from":"nyi","to":"ᨎᨗ"},
+            {"from":"nyy","to":"ᨎᨗ"},
+            {"from":"nyu","to":"ᨎᨘ"},
+            {"from":"nyw","to":"ᨎᨘ"},
+            {"from":"nyé","to":"ᨎᨙ"},
+            {"from":"nyo","to":"ᨎᨚ"},
+            {"from":"nye","to":"ᨎᨛ"},
+            {"from":"nca","to":"ᨏ"},
+            {"from":"nci","to":"ᨏᨗ"},
+            {"from":"ncy","to":"ᨏᨗ"},
+            {"from":"ncu","to":"ᨏᨘ"},
+            {"from":"ncw","to":"ᨏᨘ"},
+            {"from":"ncé","to":"ᨏᨙ"},
+            {"from":"nco","to":"ᨏᨚ"},
+            {"from":"nce","to":"ᨏᨛ"},
+            {"from":"ncha","to":"ᨏ"},
+            {"from":"nchi","to":"ᨏᨗ"},
+            {"from":"nchy","to":"ᨏᨗ"},
+            {"from":"nchu","to":"ᨏᨘ"},
+            {"from":"nchw","to":"ᨏᨘ"},
+            {"from":"nché","to":"ᨏᨙ"},
+            {"from":"ncho","to":"ᨏᨚ"},
+            {"from":"nche","to":"ᨏᨛ"},
+            {"from":"nc","to":"ᨏᨛ","right":"l","description":"Huruf NC jumpa huruf L"},
+            {"from":"nc","to":"ᨏᨛ","right":"r","description":"Huruf NC jumpa huruf R"},
+            {"from":"kha","to":"ᨖ"},
+            {"from":"khi","to":"ᨖᨗ"},
+            {"from":"khu","to":"ᨖᨘ"},
+            {"from":"khé","to":"ᨖᨙ"},
+            {"from":"kho","to":"ᨖᨚ"},
+            {"from":"khe","to":"ᨖᨛ"},
+            {"from":"kh","to":"ᨖᨛ","hasLeft":true,"right":""},
+            {"from":"gha","to":"ᨁ"},
+            {"from":"ghi","to":"ᨁᨗ"},
+            {"from":"ghy","to":"ᨁᨗ"},
+            {"from":"ghw","to":"ᨁᨘ"},
+            {"from":"ghu","to":"ᨁᨘ"},
+            {"from":"ghé","to":"ᨁᨙ"},
+            {"from":"gho","to":"ᨁᨚ"},
+            {"from":"ghe","to":"ᨁᨛ"},
+            {"from":"ngha","to":"ᨂ"},
+            {"from":"nghi","to":"ᨂᨗ"},
+            {"from":"nghy","to":"ᨂᨗ"},
+            {"from":"nghw","to":"ᨂᨘ"},
+            {"from":"nghu","to":"ᨂᨘ"},
+            {"from":"nghé","to":"ᨂᨙ"},
+            {"from":"ngho","to":"ᨂᨚ"},
+            {"from":"nghe","to":"ᨂᨛ"},
+            {"from":"nkha","to":"ᨃ"},
+            {"from":"nkhi","to":"ᨃᨗ"},
+            {"from":"nkhy","to":"ᨃᨗ"},
+            {"from":"nkhw","to":"ᨃᨘ"},
+            {"from":"nkhu","to":"ᨃᨘ"},
+            {"from":"nkhé","to":"ᨃᨙ"},
+            {"from":"nkho","to":"ᨃᨚ"},
+            {"from":"nkhe","to":"ᨃᨛ"},
+            {"from":"ngkha","to":"ᨃ"},
+            {"from":"ngkhi","to":"ᨃᨗ"},
+            {"from":"ngkhy","to":"ᨃᨗ"},
+            {"from":"ngkhw","to":"ᨃᨘ"},
+            {"from":"ngkhu","to":"ᨃᨘ"},
+            {"from":"ngkhé","to":"ᨃᨙ"},
+            {"from":"ngkho","to":"ᨃᨚ"},
+            {"from":"ngkhe","to":"ᨃᨛ"},
+            {"from":"pha","to":"ᨄ"},
+            {"from":"phi","to":"ᨄᨗ"},
+            {"from":"phy","to":"ᨄᨗ"},
+            {"from":"phw","to":"ᨄᨘ"},
+            {"from":"phu","to":"ᨄᨘ"},
+            {"from":"phé","to":"ᨄᨙ"},
+            {"from":"pho","to":"ᨄᨚ"},
+            {"from":"phe","to":"ᨄᨛ"},
+            {"from":"fha","to":"ᨄ"},
+            {"from":"fhi","to":"ᨄᨗ"},
+            {"from":"fhy","to":"ᨄᨗ"},
+            {"from":"fhw","to":"ᨄᨘ"},
+            {"from":"fhu","to":"ᨄᨘ"},
+            {"from":"fhé","to":"ᨄᨙ"},
+            {"from":"fho","to":"ᨄᨚ"},
+            {"from":"fhe","to":"ᨄᨛ"},
+            {"from":"vha","to":"ᨄ"},
+            {"from":"vhi","to":"ᨄᨗ"},
+            {"from":"vhy","to":"ᨄᨗ"},
+            {"from":"vhu","to":"ᨄᨘ"},
+            {"from":"vhé","to":"ᨄᨙ"},
+            {"from":"vho","to":"ᨄᨚ"},
+            {"from":"vhe","to":"ᨄᨛ"},
+            {"from":"bha","to":"ᨅ","left":""},
+            {"from":"bhi","to":"ᨅᨗ","left":""},
+            {"from":"bhy","to":"ᨅᨗ","left":""},
+            {"from":"bhw","to":"ᨅᨘ","left":""},
+            {"from":"bhu","to":"ᨅᨘ","left":""},
+            {"from":"bhé","to":"ᨅᨙ","left":""},
+            {"from":"bho","to":"ᨅᨚ","left":""},
+            {"from":"bhe","to":"ᨅᨛ","left":""},
+            {"from":"mha","to":"ᨆ","left":""},
+            {"from":"mhi","to":"ᨆᨗ","left":""},
+            {"from":"mhy","to":"ᨆᨗ","left":""},
+            {"from":"mhu","to":"ᨆᨘ","left":""},
+            {"from":"mhw","to":"ᨆᨘ","left":""},
+            {"from":"mhé","to":"ᨆᨙ","left":""},
+            {"from":"mho","to":"ᨆᨚ","left":""},
+            {"from":"mhe","to":"ᨆᨛ","left":""},
+            {"from":"tha","to":"ᨈ"},
+            {"from":"thi","to":"ᨈᨗ"},
+            {"from":"thy","to":"ᨈᨗ"},
+            {"from":"thu","to":"ᨈᨘ"},
+            {"from":"thw","to":"ᨈᨘ"},
+            {"from":"thé","to":"ᨈᨙ"},
+            {"from":"tho","to":"ᨈᨚ"},
+            {"from":"the","to":"ᨈᨛ"},
+            {"from":"dha","to":"ᨉ"},
+            {"from":"dhi","to":"ᨉᨗ"},
+            {"from":"dhy","to":"ᨉᨗ"},
+            {"from":"dhu","to":"ᨉᨘ"},
+            {"from":"dhw","to":"ᨉᨘ","description":"Huruf D dan W bersatu, W menjadi U"},
+            {"from":"dhé","to":"ᨉᨙ"},
+            {"from":"dho","to":"ᨉᨚ"},
+            {"from":"dhe","to":"ᨉᨛ"},
+            {"from":"nha","to":"ᨊ"},
+            {"from":"nhi","to":"ᨊᨗ"},
+            {"from":"nhy","to":"ᨊᨗ"},
+            {"from":"nhu","to":"ᨊᨘ"},
+            {"from":"nhw","to":"ᨊᨘ"},
+            {"from":"nhé","to":"ᨊᨙ"},
+            {"from":"nho","to":"ᨊᨚ"},
+            {"from":"nhe","to":"ᨊᨛ"},
+            {"from":"cha","to":"ᨌ"},
+            {"from":"chi","to":"ᨌᨗ"},
+            {"from":"chy","to":"ᨌᨗ"},
+            {"from":"chu","to":"ᨌᨘ"},
+            {"from":"chw","to":"ᨌᨘ"},
+            {"from":"ché","to":"ᨌᨙ"},
+            {"from":"cho","to":"ᨌᨚ"},
+            {"from":"ce","to":"ᨌᨛ"},
+            {"from":"jha","to":"ᨍ"},
+            {"from":"jhi","to":"ᨍᨗ"},
+            {"from":"jhy","to":"ᨍᨗ"},
+            {"from":"jhu","to":"ᨍᨘ"},
+            {"from":"jhw","to":"ᨍᨘ"},
+            {"from":"jhé","to":"ᨍᨙ"},
+            {"from":"jho","to":"ᨍᨚ"},
+            {"from":"jhe","to":"ᨍᨛ"},
+            {"from":"yha","to":"ᨐ"},
+            {"from":"yhi","to":"ᨐᨗ"},
+            {"from":"yhw","to":"ᨐᨘ"},
+            {"from":"yhu","to":"ᨐᨘ"},
+            {"from":"yhé","to":"ᨐᨙ"},
+            {"from":"yho","to":"ᨐᨚ"},
+            {"from":"yhe","to":"ᨐᨛ"},
+            {"from":"rha","to":"ᨑ","left":" "},
+            {"from":"rhi","to":"ᨑᨗ","left":" "},
+            {"from":"rhy","to":"ᨑᨗ","left":" "},
+            {"from":"rhu","to":"ᨑᨘ","left":" "},
+            {"from":"rhw","to":"ᨑᨘ","left":" "},
+            {"from":"rhé","to":"ᨑᨙ","left":" "},
+            {"from":"rho","to":"ᨑᨚ","left":" "},
+            {"from":"rhe","to":"ᨑᨛ","left":" "},
+            {"from":"rha","to":"ᨑ","hasLeft":false},
+            {"from":"rhi","to":"ᨑᨗ","hasLeft":false},
+            {"from":"rhy","to":"ᨑᨗ","hasLeft":false},
+            {"from":"rhu","to":"ᨑᨘ","hasLeft":false},
+            {"from":"rhw","to":"ᨑᨘ","hasLeft":false},
+            {"from":"rhé","to":"ᨑᨙ","hasLeft":false},
+            {"from":"rho","to":"ᨑᨚ","hasLeft":false},
+            {"from":"rhe","to":"ᨑᨛ","hasLeft":false},
+            {"from":"lhe","to":"ᨒᨛ"},
+            {"from":"wha","to":"ᨓ"},
+            {"from":"whi","to":"ᨓᨗ"},
+            {"from":"why","to":"ᨓᨗ"},
+            {"from":"whu","to":"ᨓᨘ"},
+            {"from":"whé","to":"ᨓᨙ"},
+            {"from":"who","to":"ᨓᨚ"},
+            {"from":"whe","to":"ᨓᨛ"},
+            {"from":"ka","to":"ᨀ"},
+            {"from":"ki","to":"ᨀᨗ"},
+            {"from":"ky","to":"ᨀᨗ"},
+            {"from":"kw","to":"ᨀᨘ"},
+            {"from":"ku","to":"ᨀᨘ"},
+            {"from":"ké","to":"ᨀᨙ"},
+            {"from":"ko","to":"ᨀᨚ"},
+            {"from":"ke","to":"ᨀᨛ"},
+            {"from":"k","to":"ᨀᨛ","right":"r","description":"Huruf K bila bertemu huruf R"},
+            {"from":"k","to":"ᨀᨛ","right":"l","description":"Huruf K bila bertemu huruf L"},
+            {"from":"k","to":"ᨀᨛ","right":"d","description":"Huruf K bila bertemu huruf D"},
+            {"from":"qa","to":"ᨀ"},
+            {"from":"qi","to":"ᨀᨗ"},
+            {"from":"qy","to":"ᨀᨗ"},
+            {"from":"qw","to":"ᨀᨘ"},
+            {"from":"qu","to":"ᨀᨘ"},
+            {"from":"qé","to":"ᨀᨙ"},
+            {"from":"qo","to":"ᨀᨚ"},
+            {"from":"qe","to":"ᨀᨛ"},
+            {"from":"q","to":"ᨀᨛ","right":"r","description":"Huruf K bila bertemu huruf R"},
+            {"from":"q","to":"ᨀᨛ","right":"l","description":"Huruf K bila bertemu huruf L"},
+            {"from":"q","to":"ᨀᨛ","right":"d","description":"Huruf K bila bertemu huruf D"},
+            {"from":"ga","to":"ᨁ"},
+            {"from":"gi","to":"ᨁᨗ"},
+            {"from":"gy","to":"ᨁᨗ"},
+            {"from":"gw","to":"ᨁᨘ"},
+            {"from":"gu","to":"ᨁᨘ"},
+            {"from":"gé","to":"ᨁᨙ"},
+            {"from":"go","to":"ᨁᨚ"},
+            {"from":"ge","to":"ᨁᨛ"},
+            {"from":"ng","to":"ᨂᨛ","right":"r","description":"Huruf NG bila bertemu huruf R"},
+            {"from":"g","to":"ᨁᨛ","right":"r","description":"Huruf G bila bertemu huruf R"},
+            {"from":"g","to":"ᨁᨛ","right":"l","description":"Huruf G bila bertemu huruf L"},
+            {"from":"g","to":"ᨁᨛ","right":"j","description":"Huruf G bila bertemu huruf J"},
+            {"from":"nga","to":"ᨂ"},
+            {"from":"ngi","to":"ᨂᨗ"},
+            {"from":"ngy","to":"ᨂᨗ"},
+            {"from":"ngw","to":"ᨂᨘ"},
+            {"from":"ngu","to":"ᨂᨘ"},
+            {"from":"ngé","to":"ᨂᨙ"},
+            {"from":"ngo","to":"ᨂᨚ"},
+            {"from":"nge","to":"ᨂᨛ"},
+            {"from":"n","to":"ᨂᨛ","right":"s","description":"Huruf N bila jumpa huruf S"},
+            {"from":"nka","to":"ᨃ"},
+            {"from":"nki","to":"ᨃᨗ"},
+            {"from":"nky","to":"ᨃᨗ"},
+            {"from":"nkw","to":"ᨃᨘ"},
+            {"from":"nku","to":"ᨃᨘ"},
+            {"from":"nké","to":"ᨃᨙ"},
+            {"from":"nko","to":"ᨃᨚ"},
+            {"from":"nke","to":"ᨃᨛ"},
+            {"from":"ngka","to":"ᨃ"},
+            {"from":"ngki","to":"ᨃᨗ"},
+            {"from":"ngky","to":"ᨃᨗ"},
+            {"from":"ngkw","to":"ᨃᨘ"},
+            {"from":"ngku","to":"ᨃᨘ"},
+            {"from":"ngké","to":"ᨃᨙ"},
+            {"from":"ngko","to":"ᨃᨚ"},
+            {"from":"ngke","to":"ᨃᨛ"},
+            {"from":"pa","to":"ᨄ"},
+            {"from":"pi","to":"ᨄᨗ"},
+            {"from":"py","to":"ᨄᨗ"},
+            {"from":"pw","to":"ᨄᨘ"},
+            {"from":"pu","to":"ᨄᨘ"},
+            {"from":"pé","to":"ᨄᨙ"},
+            {"from":"po","to":"ᨄᨚ"},
+            {"from":"pe","to":"ᨄᨛ"},
+            {"from":"p","to":"ᨄᨛ","right":"r","description":"Huruf P bila jumpa huruf R"},
+            {"from":"p","to":"ᨄᨛ","right":"l","description":"Huruf P bila jumpa huruf L"},
+            {"from":"fa","to":"ᨄ"},
+            {"from":"fi","to":"ᨄᨗ"},
+            {"from":"fy","to":"ᨄᨗ"},
+            {"from":"fw","to":"ᨄᨘ"},
+            {"from":"fu","to":"ᨄᨘ"},
+            {"from":"fé","to":"ᨄᨙ"},
+            {"from":"fo","to":"ᨄᨚ"},
+            {"from":"fe","to":"ᨄᨛ"},
+            {"from":"f","to":"ᨄᨛ","right":"r","description":"Huruf F bila jumpa huruf R"},
+            {"from":"f","to":"ᨄᨛ","right":"l","description":"Huruf F bila jumpa huruf L"},
+            {"from":"va","to":"ᨄ"},
+            {"from":"vi","to":"ᨄᨗ"},
+            {"from":"vy","to":"ᨄᨗ"},
+            {"from":"vu","to":"ᨄᨘ"},
+            {"from":"vé","to":"ᨄᨙ"},
+            {"from":"vo","to":"ᨄᨚ"},
+            {"from":"ve","to":"ᨄᨛ"},
+            {"from":"ba","to":"ᨅ"},
+            {"from":"bi","to":"ᨅᨗ"},
+            {"from":"by","to":"ᨅᨗ"},
+            {"from":"bw","to":"ᨅᨘ"},
+            {"from":"bu","to":"ᨅᨘ"},
+            {"from":"bé","to":"ᨅᨙ"},
+            {"from":"bo","to":"ᨅᨚ"},
+            {"from":"be","to":"ᨅᨛ"},
+            {"from":"b","to":"ᨅᨛ","right":"r","description":"Huruf B bila jumpa huruf R"},
+            {"from":"b","to":"ᨅᨛ","right":"l","description":"Huruf B bila jumpa huruf L"},
+            {"from":"b","to":"ᨅᨛ","right":"d","description":"Huruf B bila jumpa huruf D"},
+            {"from":"b","to":"ᨅᨛ","right":"h","description":"Huruf B bila jumpa huruf H"},
+            {"from":"ma","to":"ᨆ"},
+            {"from":"mi","to":"ᨆᨗ"},
+            {"from":"my","to":"ᨆᨗ"},
+            {"from":"mu","to":"ᨆᨘ"},
+            {"from":"mw","to":"ᨆᨘ"},
+            {"from":"mé","to":"ᨆᨙ"},
+            {"from":"mo","to":"ᨆᨚ"},
+            {"from":"me","to":"ᨆᨛ"},
+            {"from":"m","to":"ᨆᨛ","right":"l","description":"Huruf M bila jumpa huruf L"},
+            {"from":"m","to":"ᨆᨛ","right":"r","description":"Huruf M bila jumpa huruf R"},
+            {"from":"m","to":"ᨆᨛ","right":"d","description":"Huruf M bila jumpa huruf D"},
+            {"from":"m","to":"ᨆᨛ","right":"z","description":"Huruf M bila jumpa huruf Z"},
+            {"from":"m","to":"ᨆᨛ","right":"s","description":"Huruf M bila jumpa huruf S"},
+            {"from":"mpa","to":"ᨇ"},
+            {"from":"mpi","to":"ᨇᨗ"},
+            {"from":"mpy","to":"ᨇᨗ"},
+            {"from":"mpu","to":"ᨇᨘ"},
+            {"from":"mpw","to":"ᨇᨘ"},
+            {"from":"mpé","to":"ᨇᨙ"},
+            {"from":"mpo","to":"ᨇᨚ"},
+            {"from":"mpe","to":"ᨇᨛ"},
+            {"from":"npa","to":"ᨇ"},
+            {"from":"npi","to":"ᨇᨗ"},
+            {"from":"npy","to":"ᨇᨗ"},
+            {"from":"npu","to":"ᨇᨘ"},
+            {"from":"npw","to":"ᨇᨘ"},
+            {"from":"npé","to":"ᨇᨙ"},
+            {"from":"npo","to":"ᨇᨚ"},
+            {"from":"npe","to":"ᨇᨛ"},
+            {"from":"nfa","to":"ᨇ"},
+            {"from":"nfi","to":"ᨇᨗ"},
+            {"from":"nfy","to":"ᨇᨗ"},
+            {"from":"nfu","to":"ᨇᨘ"},
+            {"from":"nfw","to":"ᨇᨘ"},
+            {"from":"nfé","to":"ᨇᨙ"},
+            {"from":"nfo","to":"ᨇᨚ"},
+            {"from":"nfe","to":"ᨇᨛ"},
+            {"from":"ta","to":"ᨈ"},
+            {"from":"ti","to":"ᨈᨗ"},
+            {"from":"ty","to":"ᨈᨗ"},
+            {"from":"tu","to":"ᨈᨘ"},
+            {"from":"tw","to":"ᨈᨘ"},
+            {"from":"té","to":"ᨈᨙ"},
+            {"from":"to","to":"ᨈᨚ"},
+            {"from":"te","to":"ᨈᨛ"},
+            {"from":"t","to":"ᨈᨛ","right":"r","description":"Huruf T bila jumpa huruf R"},
+            {"from":"t","to":"ᨈᨛ","right":"n","description":"Huruf T bila jumpa huruf N"},
+            {"from":"t","to":"ᨈᨛ","right":"l","description":"Huruf T bila jumpa huruf L"},
+            {"from":"t","to":"ᨈᨛ","right":"b","description":"Huruf T bila jumpa huruf B"},
+            {"from":"da","to":"ᨉ"},
+            {"from":"di","to":"ᨉᨗ"},
+            {"from":"dy","to":"ᨉᨗ"},
+            {"from":"du","to":"ᨉᨘ"},
+            {"from":"dw","to":"ᨉᨘ","description":"Huruf D dan W bersatu, W menjadi U"},
+            {"from":"dé","to":"ᨉᨙ"},
+            {"from":"do","to":"ᨉᨚ"},
+            {"from":"de","to":"ᨉᨛ"},
+            {"from":"d","to":"ᨉᨛ","right":"r","description":"Huruf D bertemu R"},
+            {"from":"na","to":"ᨊ"},
+            {"from":"ni","to":"ᨊᨗ"},
+            {"from":"ny","to":"","right":"ny"},
+            {"from":"ny","to":"ᨊᨗ"},
+            {"from":"nu","to":"ᨊᨘ"},
+            {"from":"nw","to":"ᨊᨘ"},
+            {"from":"né","to":"ᨊᨙ"},
+            {"from":"no","to":"ᨊᨚ"},
+            {"from":"ne","to":"ᨊᨛ"},
+            {"from":"nra","to":"ᨋ"},
+            {"from":"nri","to":"ᨋᨗ"},
+            {"from":"nry","to":"ᨋᨗ"},
+            {"from":"nru","to":"ᨋᨘ"},
+            {"from":"nrw","to":"ᨋᨘ"},
+            {"from":"nré","to":"ᨋᨙ"},
+            {"from":"nro","to":"ᨋᨚ"},
+            {"from":"nre","to":"ᨋᨛ"},
+            {"from":"ndra","to":"ᨋ"},
+            {"from":"ndri","to":"ᨋᨗ"},
+            {"from":"ndry","to":"ᨋᨗ"},
+            {"from":"ndrw","to":"ᨋᨘ"},
+            {"from":"ndru","to":"ᨋᨘ"},
+            {"from":"ndré","to":"ᨋᨙ"},
+            {"from":"ndro","to":"ᨋᨚ"},
+            {"from":"ndre","to":"ᨋᨛ"},
+            {"from":"ca","to":"ᨌ"},
+            {"from":"ci","to":"ᨌᨗ"},
+            {"from":"cy","to":"ᨌᨗ"},
+            {"from":"cu","to":"ᨌᨘ"},
+            {"from":"cw","to":"ᨌᨘ"},
+            {"from":"cé","to":"ᨌᨙ"},
+            {"from":"co","to":"ᨌᨚ"},
+            {"from":"ce","to":"ᨌᨛ"},
+            {"from":"c","to":"ᨌᨛ","right":"r","description":"Huruf C bila bertemu huruf R"},
+            {"from":"c","to":"ᨌᨛ","right":"l","description":"Huruf C bila bertemu huruf L"},
+            {"from":"ja","to":"ᨍ"},
+            {"from":"ji","to":"ᨍᨗ"},
+            {"from":"jy","to":"ᨍᨗ"},
+            {"from":"ju","to":"ᨍᨘ"},
+            {"from":"jw","to":"ᨍᨘ"},
+            {"from":"jé","to":"ᨍᨙ"},
+            {"from":"jo","to":"ᨍᨚ"},
+            {"from":"je","to":"ᨍᨛ"},
+            {"from":"ia","to":"ᨐ"},
+            {"from":"iu","to":"ᨐᨘ"},
+            {"from":"ié","to":"ᨐᨙ"},
+            {"from":"io","to":"ᨐᨚ"},
+            {"from":"ya","to":"ᨐ"},
+            {"from":"yi","to":"ᨐᨗ"},
+            {"from":"yw","to":"ᨐᨘ"},
+            {"from":"yu","to":"ᨐᨘ"},
+            {"from":"yé","to":"ᨐᨙ"},
+            {"from":"yo","to":"ᨐᨚ"},
+            {"from":"ye","to":"ᨐᨛ"},
+            {"from":"ra","to":"ᨑ"},
+            {"from":"ri","to":"ᨑᨗ"},
+            {"from":"ry","to":"ᨑᨗ"},
+            {"from":"ru","to":"ᨑᨘ"},
+            {"from":"rw","to":"ᨑᨘ"},
+            {"from":"ré","to":"ᨑᨙ"},
+            {"from":"ro","to":"ᨑᨚ"},
+            {"from":"re","to":"ᨑᨛ"},
+            {"from":"r","to":"ᨑ","left":"ᨀ","description":"Akhiran R bila didahului bunyi KA"},
+            {"from":"r","to":"ᨑ","left":"ᨈ","description":"Akhiran R bila didahului bunyi TA"},
+            {"from":"r","to":"","right":"r","description":"Huruf R hilang bila jumpa huruf R"},
+            {"from":"r","to":"ᨑᨘ","left":"ᨘ","description":"Akhiran R bila didahului bunyi U"},
+            {"from":"r","to":"ᨑᨛ","left":"ᨛ","description":"Akhiran R bila didahului bunyi E pepet"},
+            {"from":"r","to":"ᨑᨚ","left":"ᨚ","description":"Akhiran R bila didahului bunyi O"},
+            {"from":"r","to":"ᨑᨛ","right":"t","description":"Huruf R bila jumpa huruf T"},
+            {"from":"r","to":"ᨑᨛ","right":"l","description":"Huruf R bila jumpa huruf L"},
+            {"from":"r","to":"ᨑᨛ","right":"m","description":"Huruf R bila jumpa huruf M"},
+            {"from":"r","to":"ᨑᨙ","left":"ᨙ","description":"Akhiran R bila didahului bunyi É taling"},
+            {"from":"r","to":"ᨑᨛ","left":"ᨗ","description":"Akhiran R bila didahului bunyi I"},
+            {"from":"la","to":"ᨒ"},
+            {"from":"li","to":"ᨒᨗ"},
+            {"from":"ly","to":"ᨒᨗ"},
+            {"from":"lw","to":"ᨒᨘ"},
+            {"from":"lu","to":"ᨒᨘ"},
+            {"from":"lé","to":"ᨒᨙ"},
+            {"from":"lo","to":"ᨒᨚ"},
+            {"from":"le","to":"ᨒᨛ"},
+            {"from":"lla","to":"ᨒ"},
+            {"from":"lli","to":"ᨒᨗ"},
+            {"from":"lly","to":"ᨒᨗ"},
+            {"from":"llw","to":"ᨒᨘ"},
+            {"from":"llu","to":"ᨒᨘ"},
+            {"from":"llé","to":"ᨒᨙ"},
+            {"from":"llo","to":"ᨒᨚ"},
+            {"from":"lle","to":"ᨒᨛ"},
+            {"from":"l","to":"ᨒ","left":"ᨕ","description":"Akhiran L bila sebelumnya huruf A"},
+            {"from":"l","to":"ᨒ","left":"ᨁ","description":"Akhiran L bila sebelumnya huruf GA"},
+            {"from":"l","to":"ᨒᨛ","left":"ᨔ","description":"Akhiran L bila sebelumnya huruf SA"},
+            {"from":"l","to":"ᨒᨛ","left":"ᨀ","description":"Akhiran L bila sebelumnya huruf KA"},
+            {"from":"l","to":"ᨒᨛ","left":"ᨗ","description":"Akhiran L bila didahului bunyi I"},
+            {"from":"l","to":"ᨒᨛ","left":"ᨛ","description":"Akhiran L bila didahului bunyi E pepet"},
+            {"from":"l","to":"ᨒᨚ","left":"ᨚ","description":"Akhiran L bila didahului bunyi O"},
+            {"from":"l","to":"ᨒᨘ","left":"ᨘ","description":"Akhiran L bila didahului bunyi U"},
+            {"from":"l","to":"ᨒᨙ","left":"ᨙ","description":"Akhiran L bila didahului bunyi É taling"},
+            {"from":"lha","to":"ᨒ"},
+            {"from":"lhi","to":"ᨒᨗ"},
+            {"from":"lhy","to":"ᨒᨗ"},
+            {"from":"lhw","to":"ᨒᨘ"},
+            {"from":"lhu","to":"ᨒᨘ"},
+            {"from":"lhé","to":"ᨒᨙ"},
+            {"from":"lho","to":"ᨒᨚ"},
+            {"from":"wa","to":"ᨓ"},
+            {"from":"wi","to":"ᨓᨗ"},
+            {"from":"wy","to":"ᨓᨗ"},
+            {"from":"wu","to":"ᨓᨘ"},
+            {"from":"wé","to":"ᨓᨙ"},
+            {"from":"wo","to":"ᨓᨚ"},
+            {"from":"we","to":"ᨓᨛ"},
+            {"from":"ua","to":"ᨓ"},
+            {"from":"ui","to":"ᨓᨗ"},
+            {"from":"y","to":"ᨓᨗ","hasLeft":true,"left":"ᨘ"},
+            {"from":"ué","to":"ᨓᨙ"},
+            {"from":"uo","to":"ᨓᨚ"},
+            {"from":"ue","to":"ᨓᨛ"},
+            {"from":"sya","to":"ᨔ"},
+            {"from":"syi","to":"ᨔᨗ"},
+            {"from":"syu","to":"ᨔᨘ"},
+            {"from":"syé","to":"ᨔᨙ"},
+            {"from":"syo","to":"ᨔᨚ"},
+            {"from":"sye","to":"ᨔᨛ"},
+            {"from":"sa","to":"ᨔ"},
+            {"from":"si","to":"ᨔᨗ"},
+            {"from":"sy","to":"ᨔᨗ"},
+            {"from":"su","to":"ᨔᨘ"},
+            {"from":"sw","to":"ᨔᨘ"},
+            {"from":"sé","to":"ᨔᨙ"},
+            {"from":"so","to":"ᨔᨚ"},
+            {"from":"se","to":"ᨔᨛ"},
+            {"from":"s","to":"ᨔᨛ","right":"t","description":"Huruf S bila jumpa huruf TA"},
+            {"from":"s","to":"ᨔᨛ","right":"l","description":"Huruf S bila jumpa huruf LA"},
+            {"from":"s","to":"ᨔᨛ","right":"r","description":"Huruf S bila jumpa R"},
+            {"from":"s","to":"","right":"s","description":"Huruf S hilang bila jumpa huruf S"},
+            {"from":"s","to":"ᨔᨗ","left":"ᨗ","description":"Akhiran S bila sebelumnya ada bunyi vokal I"},
+            {"from":"s","to":"ᨔᨚ","left":"ᨚ","description":"Akhiran S bila sebelumnya ada bunyi vokal O"},
+            {"from":"s","to":"ᨔᨛ","left":"ᨛ","description":"Akhiran S bila sebelumnya ada bunyi vokal E pepet"},
+            {"from":"s","to":"ᨔᨛ","left":"ᨙ","description":"Akhiran S bila sebelumnya ada bunyi vokal É taling"},
+            {"from":"s","to":"ᨔᨘ","left":"ᨘ","description":"Akhiran S bila sebelumnya ada bunyi vokal U"},
+            {"from":"s","to":"ᨔᨛ","left":"ᨅ","description":"Akhiran S bila sebelumnya huruf BA"},
+            {"from":"sy","to":"ᨔᨗ","left":"ᨗ","description":"Akhiran SY bila sebelumnya ada bunyi vokal I"},
+            {"from":"sy","to":"ᨔᨛ","left":"ᨛ","description":"Akhiran SY bila sebelumnya ada bunyi vokal E pepet"},
+            {"from":"sy","to":"ᨔᨛ","left":"ᨙ","description":"Akhiran SY bila sebelumnya ada bunyi vokal É taling"},
+            {"from":"sy","to":"ᨔᨘ","left":"ᨘ","description":"Akhiran SY bila sebelumnya ada bunyi vokal U"},
+            {"from":"sy","to":"ᨔᨛ","left":"ᨅ","description":"Akhiran SY bila sebelumnya huruf BA"},
+            {"from":"sy","to":"ᨔᨛ","right":"t","description":"Huruf SY bila jumpa huruf TA"},
+            {"from":"sy","to":"ᨔᨛ","right":"l","description":"Huruf SY bila jumpa huruf LA"},
+            {"from":"sh","to":"ᨔᨗ","left":"ᨗ","description":"Akhiran SH bila sebelumnya ada bunyi vokal I"},
+            {"from":"sh","to":"ᨔᨛ","left":"ᨛ","description":"Akhiran SH bila sebelumnya ada bunyi vokal E pepet"},
+            {"from":"sh","to":"ᨔᨛ","left":"ᨙ","description":"Akhiran SH bila sebelumnya ada bunyi vokal É taling"},
+            {"from":"sh","to":"ᨔᨘ","left":"ᨘ","description":"Akhiran SH bila sebelumnya ada bunyi vokal U"},
+            {"from":"sh","to":"ᨔᨛ","left":"ᨅ","description":"Akhiran SH bila sebelumnya huruf BA"},
+            {"from":"sh","to":"ᨔᨛ","right":"t","description":"Huruf SH bila jumpa huruf TA"},
+            {"from":"sh","to":"ᨔᨛ","right":"l","description":"Huruf SH bila jumpa huruf LA"},
+            {"from":"za","to":"ᨔ"},
+            {"from":"zi","to":"ᨔᨗ"},
+            {"from":"zy","to":"ᨔᨗ"},
+            {"from":"zu","to":"ᨔᨘ"},
+            {"from":"zw","to":"ᨔᨘ"},
+            {"from":"zé","to":"ᨔᨙ"},
+            {"from":"z","to":"ᨔᨛ","left":"ᨗ","description":"Akhiran Z bila sebelumnya ada bunyi vokal I"},
+            {"from":"z","to":"ᨔᨛ","left":"ᨚ","description":"Akhiran Z bila sebelumnya ada bunyi vokal O"},
+            {"from":"z","to":"ᨔᨛ","left":"ᨛ","description":"Akhiran Z bila sebelumnya ada bunyi vokal E pepet"},
+            {"from":"z","to":"ᨔᨛ","left":"ᨙ","description":"Akhiran Z bila sebelumnya ada bunyi vokal É taling"},
+            {"from":"z","to":"ᨔᨘ","left":"ᨘ","description":"Akhiran Z bila sebelumnya ada bunyi vokal U"},
+            {"from":"zo","to":"ᨔᨚ"},
+            {"from":"ze","to":"ᨔᨛ"},
+            {"from":"ha","to":"ᨖ"},
+            {"from":"hi","to":"ᨖᨗ"},
+            {"from":"hy","to":"ᨖᨗ"},
+            {"from":"hu","to":"ᨖᨘ"},
+            {"from":"hw","to":"ᨖᨘ"},
+            {"from":"hé","to":"ᨖᨙ"},
+            {"from":"ho","to":"ᨖᨚ"},
+            {"from":"he","to":"ᨖᨛ"},
+            {"from":"h","to":"ᨖᨛ","right":"m","description":"H mati jumpa M"},
+            {"from":"h","to":"ᨖᨛ","right":"r","description":"H mati jumpa R"},
+            {"from":"h","to":"ᨖᨛ","right":"s","description":"H mati jumpa S"},
+            {"from":"f","to":"ᨄᨛ","right":"s","description":"F mati jumpa S"},
+            {"from":"h","to":"ᨖᨛ","right":"l","description":"H mati jumpa L"},
+            {"from":"r","to":"ᨑ","hasLeft":true},
+            {"from":"s","to":"ᨔᨛ","hasLeft":true},
+            {"from":"z","to":"ᨔᨛ","hasLeft":true},
+            {"from":"l","to":"ᨒᨛ","hasLeft":true},
+            {"from":"w","to":"ᨓᨘ","hasLeft":true},
+            {"from":"y","to":"","left":"ᨙ"},
+            {"from":"y","to":"","left":"ᨗ"},
+            {"from":"y","to":"","left":"ᨛ"},
+            {"from":"y","to":"ᨕᨗ","left":"ᨚ"},
+            {"from":"y","to":"ᨙ","hasLeft":true},
+            {"from":"j","to":"","right":"j","description":"Huruf J ganda"},
+            {"from":"j","to":"ᨍᨛ","hasLeft":true,"description":"Akhiran J"},
+            {"from":"l","to":"","right":"l","description":"Huruf L hilang bila jumpa huruf L"},
+            {"from":"a","to":"ᨓ","left":"ᨘ","description":"Vokal A menjadi bunyi WA, bila sebelumnya bertemu vokal U"},
+            {"from":"i","to":"ᨓᨗ","left":"ᨘ","description":"Vokal I menjadi bunyi WI, bila sebelumnya bertemu vokal U"},
+            {"from":"é","to":"ᨓᨙ","left":"ᨘ","description":"Vokal É menjadi bunyi WÉ, bila sebelumnya bertemu vokal U"},
+            {"from":"o","to":"ᨓᨚ","left":"ᨘ","description":"Vokal O menjadi bunyi WO, bila sebelumnya bertemu vokal U"},
+            {"from":"e","to":"ᨓᨛ","left":"ᨘ","description":"Vokal E menjadi bunyi WE pepet, bila sebelumnya bertemu vokal U"},
+            {"from":"k","to":"ᨀᨛ","right":"b","description":"Huruf K bila jumpa B"},
+            {"from":"q","to":"ᨀᨛ","right":"b","description":"Huruf Q bila jumpa B"},
+            {"from":"n","to":"ᨊᨛ","right":"l","description":"Huruf N bila jumpa huruf L"},
+            {"from":"n","to":"ᨊᨛ","right":"z","description":"Huruf N bila jumpa huruf Z"},
+            {"from":"ngk","to":"ᨃᨛ","right":"l","description":"Huruf NGK bila jumpa huruf L"},
+            {"from":"ngk","to":"ᨃᨛ","right":"r","description":"Huruf NGK bila jumpa huruf R"},
+            {"from":"nk","to":"ᨃᨛ","right":"l","description":"Huruf NK bila jumpa huruf L"},
+            {"from":"nk","to":"ᨃᨛ","right":"r","description":"Huruf NK bila jumpa huruf R"},
+            {"from":"a","to":"ᨐ","left":"ᨗ","description":"Vokal A menjadi bunyi YA, bila sebelumnya bertemu vokal I"},
+            {"from":"u","to":"ᨐᨘ","left":"ᨗ","description":"Vokal U menjadi bunyi YU, bila sebelumnya bertemu vokal I"},
+            {"from":"é","to":"ᨐᨙ","left":"ᨗ","description":"Vokal É menjadi bunyi YÉ, bila sebelumnya bertemu vokal I"},
+            {"from":"o","to":"ᨐᨚ","left":"ᨗ","description":"Vokal O menjadi bunyi YO, bila sebelumnya bertemu vokal I"},
+            {"from":"e","to":"ᨐᨛ","left":"ᨗ","description":"Vokal E menjadi bunyi YE pepet, bila sebelumnya bertemu vokal I"},
+            {"from":"a","to":"ᨕ"},
+            {"from":"i","to":"ᨕᨗ"},
+            {"from":"u","to":"ᨕᨘ"},
+            {"from":"é","to":"ᨕᨙ"},
+            {"from":"o","to":"ᨕᨚ"},
+            {"from":"e","to":"ᨕᨛ"},
+            {"from":"xa","to":"ᨔ","left":" "},
+            {"from":"xi","to":"ᨔᨗ","left":" "},
+            {"from":"xy","to":"ᨔᨗ","left":" "},
+            {"from":"xu","to":"ᨔᨘ","left":" "},
+            {"from":"xw","to":"ᨔᨘ","left":" "},
+            {"from":"xé","to":"ᨔᨙ","left":" "},
+            {"from":"xo","to":"ᨔᨚ","left":" "},
+            {"from":"xe","to":"ᨔᨛ","left":" "},
+            {"from":"xa","to":"ᨀᨛᨔᨛ","hasLeft":true},
+            {"from":"xi","to":"ᨀᨛᨔᨗ","hasLeft":true},
+            {"from":"xy","to":"ᨀᨛᨔᨗ","hasLeft":true},
+            {"from":"xu","to":"ᨀᨛᨔᨘ","hasLeft":true},
+            {"from":"xw","to":"ᨀᨛᨔᨘ","hasLeft":true},
+            {"from":"xé","to":"ᨀᨛᨔᨙ","hasLeft":true},
+            {"from":"xo","to":"ᨀᨛᨔᨚ","hasLeft":true},
+            {"from":"xe","to":"ᨀᨛᨔᨛ","hasLeft":true},
+            {"from":"x","to":"","right":"x"}
         ];
 
         // --- 2. TRANSLITERATION FUNCTION ---
         /**
+         * Returns the preceding Lontara echo vowel sign (i, u, é, o) for Makassar mode,
+         * or an empty string for inherent 'a'. Never returns e-pepet (ᨛ).
+         * @param {string} str - Current Lontara output string
+         * @returns {string}
+         */
+        function getTrailingEchoVowel(str) {
+            if (!str) return '';
+            const last = str[str.length - 1];
+            // Only echo i (ᨗ), u (ᨘ), é (ᨙ), o (ᨚ); base consonants carry inherent 'a'
+            return /[\u1A17-\u1A1A]/.test(last) ? last : '';
+        }
+
+        /**
          * Translates Latin input string to Aksara Lontara using NFC normalization
-         * and exact rule sequence matching (only 'é' vs 'e').
-         * @param {string} rawInput - Raw Latin input
+         * and the exact rule matching engine.
+         * When useMakassarMode is true, e-pepet (ᨛ) is removed and consonant rules
+         * use echo vowels (vokal pantulan) matching the previous syllable.
+         * @param {string} raw - Raw Latin input
+         * @param {boolean} useMakassarMode - Whether Makassar echo-vowel mode is active
          * @returns {string} Transliterated Lontara output
          */
-        function transliterateLatinToLontara(rawInput) {
-            if (!rawInput) return "";
+        function transliterate(raw, useMakassarMode = false) {
+            if (!raw) return '';
 
-            const normalizedText = rawInput.normalize('NFC').toLowerCase();
-            let result = "";
+            const text = raw.normalize('NFC').toLowerCase();
+            let output = '';
             let i = 0;
 
-            while (i < normalizedText.length) {
-                let matchedRule = null;
+            while (i < text.length) {
+                let matched = false;
 
                 for (const rule of RULES) {
-                    if (!normalizedText.startsWith(rule.from, i)) {
-                        continue;
+                    if (!text.startsWith(rule.from, i)) continue;
+
+                    if (rule.hasLeft !== undefined) {
+                        const hasLeft = i > 0 && !/[\s.,!?;:()"\-]/.test(text[i - 1]);
+                        if (hasLeft !== rule.hasLeft) continue;
                     }
 
-                    // Check hasLeft condition
-                    if (rule.hasLeft === true) {
-                        if (!(result.length > 0 && result[result.length - 1] !== ' ' && result[result.length - 1] !== '\n')) {
-                            continue;
-                        }
-                    } else if (rule.hasLeft === false) {
-                        if (!(result.length === 0 || result[result.length - 1] === ' ' || result[result.length - 1] === '\n')) {
-                            continue;
-                        }
-                    }
-
-                    // Check left condition (supports Lontara output context, space, and Latin context like 'n')
-                    if (rule.left !== undefined && rule.left !== "") {
-                        if (!result.endsWith(rule.left) && !normalizedText.slice(0, i).endsWith(rule.left)) {
-                            continue;
+                    if (rule.left !== undefined) {
+                        if (rule.left === "") {
+                            if (!(i === 0 || /[\s\n.,!?;:()"\-]/.test(text[i - 1]))) continue;
+                        } else if (rule.left === " ") {
+                            if (!(i === 0 || /[\s\n]/.test(text[i - 1]))) continue;
+                        } else if (/[\u1A00-\u1A1F]/.test(rule.left)) {
+                            if (!output.endsWith(rule.left)) continue;
+                        } else {
+                            if (!text.slice(0, i).endsWith(rule.left)) continue;
                         }
                     }
 
-                    // Check right condition
                     if (rule.right !== undefined) {
-                        const after = normalizedText.slice(i + rule.from.length);
                         if (rule.right === "") {
-                            if (!(after.length === 0 || after[0] === ' ' || after[0] === '\n')) {
-                                continue;
-                            }
-                        } else if (!after.startsWith(rule.right)) {
-                            continue;
+                            if (!(i + rule.from.length >= text.length || /[\s.,!?;:()"\-]/.test(text[i + rule.from.length]))) continue;
+                        } else {
+                            if (!text.startsWith(rule.right, i + rule.from.length)) continue;
                         }
                     }
 
-                    matchedRule = rule;
+                    let chunk = rule.to;
+                    if (useMakassarMode && chunk.includes('\u1A1B')) {
+                        if (rule.from.endsWith('e') || rule.from === 'xa') {
+                            // Strip e-pepet from existing vowel-e syllables or 'xa' cluster
+                            chunk = chunk.replace(/\u1A1B/g, '');
+                        } else {
+                            // Replace e-pepet on consonant-final/cluster rules with echo vowel
+                            const echoVowel = getTrailingEchoVowel(output);
+                            chunk = chunk.replace(/\u1A1B/g, echoVowel);
+                        }
+                    }
+
+                    output += chunk;
+                    i += rule.from.length;
+                    matched = true;
                     break;
                 }
 
-                if (matchedRule) {
-                    result += matchedRule.to;
-                    i += matchedRule.from.length;
-                } else {
-                    const ch = normalizedText[i];
-                    if (/^[a-zé]$/.test(ch)) {
-                        // Omit unmatched Latin letter (e.g., 'n' in lontara, 't' in kancut)
+                if (!matched) {
+                    if (/[a-z\u00e9]/.test(text[i]) || (useMakassarMode && text[i] === '\u1A1B')) {
                         i++;
                     } else {
-                        result += ch;
+                        output += text[i];
                         i++;
                     }
                 }
             }
 
-            return result;
+            return output;
         }
 
         // --- 3. DOM INTERACTION & EVENTS ---
         const latinInput = document.getElementById('latin-input');
         const lontaraOutput = document.getElementById('lontara-output');
         const transliterateBtn = document.getElementById('transliterate-btn');
+        const makassarModeBtn = document.getElementById('makassar-mode-btn');
+        const makassarModeBadge = document.getElementById('makassar-mode-badge');
+        const makassarStatus = document.getElementById('makassar-status');
+        const exampleButtonsContainer = document.getElementById('example-buttons');
+        const aeroToast = document.getElementById('aero-toast');
         const insertEAcuteBtn = document.getElementById('insert-e-acute-btn');
         const clearBtn = document.getElementById('clear-btn');
-        const exampleBtns = document.querySelectorAll('.example-btn');
         const copyBtn = document.getElementById('copy-btn');
         const copyIcon = document.getElementById('copy-icon');
         const checkIcon = document.getElementById('check-icon');
         const copyBtnText = document.getElementById('copy-btn-text');
 
-        // Execute Transliteration
-        function performTransliteration() {
-            const result = transliterateLatinToLontara(latinInput.value);
-            lontaraOutput.value = result;
+        // Makassar Mode state
+        let makassarMode = false;
+        let isComposing = false;
+        let lastInputValue = '';
+        let toastTimer = null;
+        let copyTimer = null;
+
+        const BUGIS_EXAMPLES = ['tellu', 'balé', 'malampé', 'élo', 'lontara', 'kancut'];
+        const MAKASSAR_EXAMPLES = ['halal', 'mobil', 'pasir', 'bérés', 'mangkasara', 'lontara'];
+
+        /**
+         * Displays a temporary Aero-styled toast message.
+         * @param {string} message - Notification text
+         */
+        function showToast(message) {
+            if (!aeroToast) return;
+            aeroToast.textContent = message;
+            aeroToast.classList.remove('opacity-0', 'translate-y-3');
+            aeroToast.classList.add('opacity-100', 'translate-y-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                aeroToast.classList.remove('opacity-100', 'translate-y-0');
+                aeroToast.classList.add('opacity-0', 'translate-y-3');
+            }, 2600);
         }
 
-        // Real-time live transliteration on typing
-        latinInput.addEventListener('input', performTransliteration);
+        /**
+         * Updates the visibility of the Makassar mode status pill without CSS display conflicts.
+         * @param {boolean} isVisible
+         */
+        function setMakassarStatusVisible(isVisible) {
+            makassarStatus.classList.toggle('hidden', !isVisible);
+            makassarStatus.classList.toggle('inline-flex', isVisible);
+        }
 
-        // Immediate transliteration on main button click
-        transliterateBtn.addEventListener('click', performTransliteration);
+        /**
+         * Renders example word chips matching the active typing mode and binds click handlers.
+         */
+        function renderExamples() {
+            const list = makassarMode ? MAKASSAR_EXAMPLES : BUGIS_EXAMPLES;
+            exampleButtonsContainer.innerHTML = list.map(word =>
+                `<button type="button" class="example-btn aero-pill text-xs font-semibold text-sky-900 px-2.5 py-1 rounded-full cursor-pointer" data-example="${word}">${word}</button>`
+            ).join('');
 
-        // Insert precomposed 'é' at cursor position
-        insertEAcuteBtn.addEventListener('click', () => {
-            const start = latinInput.selectionStart;
-            const end = latinInput.selectionEnd;
-            const value = latinInput.value;
-            latinInput.value = value.slice(0, start) + 'é' + value.slice(end);
-            latinInput.selectionStart = latinInput.selectionEnd = start + 1;
-            latinInput.focus();
-            performTransliteration();
-        });
-
-        // Clear input & output
-        clearBtn.addEventListener('click', () => {
-            latinInput.value = '';
-            lontaraOutput.value = '';
-            latinInput.focus();
-        });
-
-        // Quick example buttons
-        exampleBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                latinInput.value = btn.getAttribute('data-example');
-                performTransliteration();
-                latinInput.focus();
+            exampleButtonsContainer.querySelectorAll('.example-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const example = btn.getAttribute('data-example') || '';
+                    latinInput.value = makassarMode
+                        ? example.normalize('NFC').replace(/e/g, 'é').replace(/E/g, 'É')
+                        : example;
+                    lastInputValue = latinInput.value;
+                    performTransliteration();
+                    latinInput.focus();
+                });
             });
-        });
+        }
 
-        // Copy button action inside output textbox
-        copyBtn.addEventListener('click', function() {
-            const textToCopy = lontaraOutput.value;
-            if (!textToCopy) return;
+        /**
+         * Inserts text at the active cursor position inside the Latin input textarea.
+         * @param {string} textToInsert
+         */
+        function insertTextAtCursor(textToInsert) {
+            const val = latinInput.value;
+            const start = latinInput.selectionStart ?? val.length;
+            const end = latinInput.selectionEnd ?? val.length;
+            latinInput.value = val.slice(0, start) + textToInsert + val.slice(end);
+            const newPos = start + textToInsert.length;
+            latinInput.setSelectionRange(newPos, newPos);
+            lastInputValue = latinInput.value;
+            performTransliteration();
+        }
 
-            // Clipboard API with document.execCommand fallback
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(textToCopy).then(showCopiedSuccess).catch(fallbackCopy);
-            } else {
-                fallbackCopy();
+        /**
+         * Diff-based converter for mobile virtual keyboards and IME compositions:
+         * converts only newly inserted e/E characters to é/É when Makassar mode is ON.
+         */
+        function applyMakassarDiff() {
+            if (!makassarMode || isComposing) return;
+            const prev = lastInputValue;
+            const curr = latinInput.value;
+            if (curr === prev) return;
+
+            let prefix = 0;
+            while (prefix < prev.length && prefix < curr.length && prev[prefix] === curr[prefix]) {
+                prefix++;
             }
 
-            function fallbackCopy() {
+            let prevEnd = prev.length;
+            let currEnd = curr.length;
+            while (prevEnd > prefix && currEnd > prefix && prev[prevEnd - 1] === curr[currEnd - 1]) {
+                prevEnd--;
+                currEnd--;
+            }
+
+            const inserted = curr.slice(prefix, currEnd);
+            if (!inserted) return;
+
+            const convertedInserted = inserted
+                .normalize('NFC')
+                .replace(/e/g, 'é')
+                .replace(/E/g, 'É');
+
+            if (convertedInserted !== inserted) {
+                const selStart = latinInput.selectionStart ?? curr.length;
+                const delta = convertedInserted.length - inserted.length;
+                const updated = curr.slice(0, prefix) + convertedInserted + curr.slice(currEnd);
+                latinInput.value = updated;
+                const newPos = Math.max(0, Math.min(updated.length, selStart + delta));
+                latinInput.setSelectionRange(newPos, newPos);
+            }
+        }
+
+        /**
+         * Runs transliteration from Latin input to Lontara output.
+         */
+        function performTransliteration() {
+            lontaraOutput.value = transliterate(latinInput.value, makassarMode);
+        }
+
+        /**
+         * Copies the Lontara output safely using document.execCommand('copy') for iframe compatibility.
+         */
+        function copyLontaraOutput() {
+            const textToCopy = lontaraOutput.value;
+            if (!textToCopy) {
+                showToast('Belum ada hasil Lontara untuk disalin.');
+                return;
+            }
+
+            let copied = false;
+            try {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = textToCopy;
+                tempTextarea.setAttribute('readonly', '');
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.left = '-9999px';
+                tempTextarea.style.opacity = '0';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                tempTextarea.setSelectionRange(0, tempTextarea.value.length);
+                copied = document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+            } catch (err) {
+                copied = false;
+            }
+
+            if (!copied) {
                 try {
+                    lontaraOutput.focus();
                     lontaraOutput.select();
-                    document.execCommand('copy');
-                    showCopiedSuccess();
+                    lontaraOutput.setSelectionRange(0, lontaraOutput.value.length);
+                    copied = document.execCommand('copy');
                 } catch (err) {
-                    console.error('Gagal menyalin teks', err);
+                    copied = false;
                 }
             }
 
-            // Transition copy button to green glossy state with checkmark for 2 seconds
-            function showCopiedSuccess() {
+            if (copied) {
                 copyBtn.classList.add('copied');
                 copyIcon.classList.add('hidden');
                 checkIcon.classList.remove('hidden');
                 copyBtnText.textContent = 'Tersalin!';
+                showToast('Hasil Aksara Lontara berhasil disalin!');
 
-                setTimeout(() => {
+                if (copyTimer) clearTimeout(copyTimer);
+                copyTimer = setTimeout(() => {
                     copyBtn.classList.remove('copied');
                     copyIcon.classList.remove('hidden');
                     checkIcon.classList.add('hidden');
                     copyBtnText.textContent = 'Salin';
                 }, 2000);
+            } else {
+                showToast('Gagal menyalin otomatis. Silakan salin manual.');
             }
-        });
+        }
 
-        // --- 4. GENERATE ANIMATED WATER BUBBLES ---
-        function createAeroBubbles() {
+        /**
+         * Populates ambient floating water bubbles for the Frutiger Aero background.
+         */
+        function createBubbles() {
             const container = document.getElementById('bubble-container');
-            const bubbleCount = 14;
+            if (!container) return;
+            container.innerHTML = '';
+            const count = 16;
 
-            for (let i = 0; i < bubbleCount; i++) {
-                const bubble = document.createElement('div');
+            for (let i = 0; i < count; i++) {
+                const bubble = document.createElement('span');
                 bubble.className = 'bubble';
-                
-                // Randomize bubble size between 20px and 70px
-                const size = Math.floor(Math.random() * 50) + 20;
+                const size = Math.floor(Math.random() * 58) + 18;
                 bubble.style.width = `${size}px`;
                 bubble.style.height = `${size}px`;
-                
-                // Random horizontal positioning
-                bubble.style.left = `${Math.random() * 95}%`;
-                
-                // Random animation duration & delay
-                const duration = Math.floor(Math.random() * 8) + 10;
-                const delay = Math.random() * 10;
-                bubble.style.animationDuration = `${duration}s`;
-                bubble.style.animationDelay = `${delay}s`;
-
-                // Subtle pop on click
-                bubble.addEventListener('click', () => {
-                    bubble.classList.add('pop');
-                    setTimeout(() => bubble.classList.remove('pop'), 650);
-                });
-
+                bubble.style.left = `${Math.random() * 100}%`;
+                bubble.style.animationDuration = `${(Math.random() * 10 + 10).toFixed(1)}s`;
+                bubble.style.animationDelay = `${(-Math.random() * 14).toFixed(1)}s`;
                 container.appendChild(bubble);
             }
         }
 
-        // Initialize bubbles on window load
-        window.addEventListener('load', () => {
-            createAeroBubbles();
+        // Toggle Mode Makassar
+        makassarModeBtn.addEventListener('click', () => {
+            makassarMode = !makassarMode;
+            makassarModeBtn.classList.toggle('active', makassarMode);
+            makassarModeBtn.setAttribute('aria-pressed', String(makassarMode));
+            makassarModeBadge.textContent = makassarMode ? 'ON' : 'OFF';
+            setMakassarStatusVisible(makassarMode);
+            renderExamples();
+            performTransliteration();
+            showToast(
+                makassarMode
+                    ? 'Mode Makassar aktif: e → é & vokal pantulan tanpa e-pepet'
+                    : 'Mode Makassar nonaktif: kembali ke mode normal (e pepet / é taling)'
+            );
+            latinInput.focus();
+        });
+
+        // Desktop key interception for Makassar mode
+        latinInput.addEventListener('keydown', (e) => {
+            if (!makassarMode || isComposing || e.isComposing) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+            if (e.key === 'e' || e.key === 'E') {
+                e.preventDefault();
+                insertTextAtCursor(e.key === 'E' ? 'É' : 'é');
+            }
+        });
+
+        // Virtual keyboard / mobile input interception for Makassar mode
+        latinInput.addEventListener('beforeinput', (e) => {
+            if (!makassarMode || isComposing) return;
+            if (e.inputType === 'insertText' && e.data && /[eE]/.test(e.data)) {
+                try {
+                    e.preventDefault();
+                    const converted = e.data.normalize('NFC').replace(/e/g, 'é').replace(/E/g, 'É');
+                    insertTextAtCursor(converted);
+                } catch (err) {
+                    // Diff-based input handler below acts as fallback
+                }
+            }
+        });
+
+        latinInput.addEventListener('compositionstart', () => {
+            isComposing = true;
+        });
+
+        latinInput.addEventListener('compositionend', () => {
+            isComposing = false;
+            applyMakassarDiff();
+            lastInputValue = latinInput.value;
             performTransliteration();
         });
+
+        // Live transliteration + diff fallback for IME / paste
+        latinInput.addEventListener('input', () => {
+            if (!isComposing) {
+                applyMakassarDiff();
+                lastInputValue = latinInput.value;
+                performTransliteration();
+            }
+        });
+
+        // Action Buttons
+        transliterateBtn.addEventListener('click', () => {
+            performTransliteration();
+            if (!latinInput.value.trim()) {
+                showToast('Masukkan teks Latin terlebih dahulu.');
+                latinInput.focus();
+            }
+        });
+
+        insertEAcuteBtn.addEventListener('click', () => {
+            insertTextAtCursor('é');
+            latinInput.focus();
+        });
+
+        clearBtn.addEventListener('click', () => {
+            latinInput.value = '';
+            lontaraOutput.value = '';
+            lastInputValue = '';
+            latinInput.focus();
+        });
+
+        copyBtn.addEventListener('click', copyLontaraOutput);
+
+        // Initialize UI on ready
+        function initApp() {
+            createBubbles();
+            renderExamples();
+            lastInputValue = latinInput.value;
+            performTransliteration();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
     </script>
 </body>
 </html>
